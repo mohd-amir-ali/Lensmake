@@ -21,3 +21,11 @@ Logo-Banner/
 Lensmake-Product-Catalog/
 docs/V5.1-presentation-reference.html
 Logo-Brandkit/banners/
+
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+local.properties
+signing.properties

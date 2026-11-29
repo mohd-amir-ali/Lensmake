@@ -20,7 +20,7 @@ TOOLS = ROOT / '.build-tools'
 DOWNLOADS = TOOLS / 'downloads'
 SDK = TOOLS / 'android-sdk'
 ENV = dict(os.environ)
-VERSION = '7.2.0'
+VERSION = json.loads((ROOT/'package.json').read_text())['version']
 
 def run(args, cwd=ROOT):
     subprocess.run([str(a) for a in args], cwd=cwd, env=ENV, check=True)
@@ -119,7 +119,7 @@ def setup_android():
     ENV['GRADLE_USER_HOME']=str(TOOLS/'gradle-cache')
     print('\nReview the Android SDK license prompts below. Accept only if you agree.',flush=True)
     run([manager,'--sdk_root='+str(SDK),'--licenses'])
-    run([manager,'--sdk_root='+str(SDK),'platform-tools','platforms;android-35','build-tools;35.0.0'])
+    run([manager,'--sdk_root='+str(SDK),'platform-tools','platforms;android-36','build-tools;36.0.0'])
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -128,7 +128,7 @@ def main():
     args=parser.parse_args()
     if args.check:
         print('Mac build: requires Python 3.12+, internet, and several GB of disk space.')
-        print('Downloads Node 22, Temurin 21, Android CLI tools 19.0 and SDK 35 into .build-tools/.')
+        print('Downloads Node 22, Temurin 21, Android CLI tools 19.0 and SDK 36 into .build-tools/.')
         print('Runs browser regression tests, builds debug APK and verifies its signature.')
         print('This check has not downloaded, compiled or installed anything.')
         return
@@ -154,7 +154,7 @@ def main():
 
     run(['/bin/sh','./gradlew','assembleDebug'],cwd=ROOT/'android')
     apk=ROOT/'android/app/build/outputs/apk/debug/app-debug.apk'
-    run([SDK/'build-tools/35.0.0/apksigner','verify','--verbose',apk])
+    run([SDK/'build-tools/36.0.0/apksigner','verify','--verbose',apk])
     output=ROOT/'releases'/('Lensmake-V'+VERSION+'-demo.apk');output.parent.mkdir(exist_ok=True)
     shutil.copy2(apk,output)
     output.with_suffix('.sha256').write_text(hashlib.sha256(output.read_bytes()).hexdigest()+'  '+output.name+'\n')

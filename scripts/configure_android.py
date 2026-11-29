@@ -2,12 +2,14 @@
 
 from pathlib import Path
 import re
+import json
 import shutil
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parent.parent
+release=json.loads((ROOT/'release.json').read_text())
 app=ROOT/'android/app'
 if not app.exists(): raise SystemExit('Run npx cap add android first.')
-p=app/'build.gradle';s=p.read_text();s=re.sub(r'versionCode\s+\d+','versionCode 70200',s);s=re.sub(r'versionName\s+"[^"]+"','versionName "7.2.0"',s);p.write_text(s)
+p=app/'build.gradle';s=p.read_text();s=re.sub(r'versionCode\s+\d+','versionCode '+str(release['androidVersionCode']),s);s=re.sub(r'versionName\s+"[^"]+"','versionName "'+release['version']+'"',s);p.write_text(s)
 source=ROOT/'Logo-Brandkit/icons/android/res';target=app/'src/main/res'
 for image in source.rglob('*'):
     if not image.is_file(): continue
@@ -27,6 +29,8 @@ s=variables.read_text()
 for key,value in [('minSdkVersion',26),('compileSdkVersion',36),('targetSdkVersion',36)]:
     s=re.sub(r'('+key+r'\s*=\s*)\d+',lambda m:m.group(1)+str(value),s)
 variables.write_text(s)
+s=p.read_text().split('\nandroid {\n    signingConfigs {')[0]
+p.write_text(s)
 with p.open('a') as gradle:
     gradle.write('''
 android {

@@ -1,5 +1,4 @@
 #!/bin/bash
-# Double-click in Finder, or run: bash Build-Tablet-APK.command
 cd -- "$(dirname -- "$0")" || exit 1
 python3 scripts/build_preview_apk.py
 build_status=$?

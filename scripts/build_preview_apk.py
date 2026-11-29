@@ -15,12 +15,11 @@ def run(args, env=None):
     subprocess.run([str(x) for x in args], check=True, env=env, cwd=ROOT)
 
 def main():
-    previous = ROOT / 'releases/Lensmake-V5.1/source/.build-tools'
     sdk_candidates = [os.environ.get('ANDROID_HOME'), os.environ.get('ANDROID_SDK_ROOT'),
-                      ROOT / '.build-tools/android-sdk', previous / 'android-sdk']
+                      ROOT / '.build-tools/android-sdk']
     sdk = next((Path(p) for p in sdk_candidates if p and (Path(p)/'platforms/android-35/android.jar').exists()), None)
     java_candidates = [os.environ.get('JAVA_HOME')]
-    for folder in [ROOT/'.build-tools', previous]:
+    for folder in [ROOT/'.build-tools']:
         if (folder/'java-home.txt').exists(): java_candidates.append((folder/'java-home.txt').read_text().strip())
     java = next((Path(p) for p in java_candidates if p and (Path(p)/'bin/javac').exists()), None)
     if sdk is None or java is None:
