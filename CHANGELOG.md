@@ -1,3 +1,7 @@
+# V7.2.0 - 29 November 2026
+
+Added website Tablet, Smartphone and Native views with rotation and retained app state. Separated web/native bundles and offline entry routes. Added content-based cache versions, public-only local serving, release contract tests and GitHub validation/deployment workflows. Added optional signed Android APK/AAB workflow, aligned production SDK 36 setup and removed instructional source comments. Recorded owner acceptance of V7.1.0 tablet layout/performance. Prepared a clean Git repository with meaningful commits and publication documentation. Live commerce integrations remain unconnected.
+
 # V7.1.0 - 28 November 2026
 
 Fixed the unclosed V7 keyframe block and consolidated runtime CSS. Added full CSS grammar checks. Set banners to 3.5 seconds with horizontal swipes and synchronized capsule fill. Reused wide artwork in compact phone banners with continuous fading. Corrected category grid sizing, replaced zoom with a contained product gallery, aligned four coating icons and reviewed both theme palettes. Restored the teal dark-mode logo bar, improved selected-step contrast and separated face-outline ink from action colours. Updated Capacitor 7 dependencies to 7.6.11. Android code 70100 retains the original preview application ID and signer. Rendered browser and physical-device acceptance remain pending due to preview-tool restrictions.

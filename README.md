@@ -1,84 +1,65 @@
-# Lensmake 7.1.0
+# Lensmake
 
-The canonical application source is this folder. The app runs as a static website and in the included Android preview shell. Shopify, real authentication, payments, memberships and optical-center services are not connected. Transaction previews and care requests identify their local-only behavior.
+Eyewear, contact lenses and frame styling in one responsive application.
 
-## V7.1.0 changes
+**Version 7.2.0** packages the tablet-tested V7.1.0 interface for web and Android delivery. Profiles, bags, orders, prescriptions and care requests remain on the device. Shopify, online accounts, live inventory and payments are not connected.
 
-- Fixed an unclosed keyframe block that prevented V7 gallery, category, coating and capsule styles from loading. Consolidated runtime styles into styles/app.css and added CSS grammar checks.
-- Automatic 3.5-second banners, left/right swipe, clickable dots and a synchronized filling capsule. Swipe starts a fresh countdown. No pause or arrow buttons. Offscreen/background work is suspended and device reduced-motion is respected.
-- Compact 210px phone banners using wide artwork with a continuous teal fade; tablet/web artwork keeps its wide aspect ratio.
-- Six equal category columns on tablet/desktop and three columns/two rows on phones.
-- Fixed-size, centred product gallery with contained photographs. Removed zoom and reset; retained colours and image angles.
-- Four distinct, aligned coating icons. Theme-aware interface/face graphics and readable selected customizer steps.
-- Black/charcoal dark mode with a teal logo bar, white header controls and gold/cyan accents.
-- Existing tracker alignment, notifications and startup visibility gates retained.
-- Android launcher name Lensmake, version 7.1.0, code 70100, unchanged app ID/signing key.
-- Updated Capacitor 7 dependencies to 7.6.11; npm audit reports zero known vulnerabilities.
+## Experience
 
-Existing checkout, local profile, wishlist, prescription, membership, sample tracking and care-request workflows remain available. These are demonstrations without live service connectivity.
+- Four campaigns with 3.5-second rotation, swipe navigation and a filling capsule.
+- Authentic frame photography, colour and angle selection, contact-lens configuration and a four-step lens customizer.
+- Fit Studio, local wishlist and comparison, sample order tracking and membership previews.
+- Black/charcoal dark mode with a teal header and theme-aware icons.
+- Website toolbar for Tablet, Smartphone and Native views, with rotation and retained app state.
+- Direct app entry for installed web use and Android, without the website toolbar.
 
-## Open and build
+## Run locally
 
-Open `app.html` for a basic local preview. Use localhost or HTTPS for service workers and dependable attachment storage. The website root opens the actual app, without the old device-presentation frame.
+Requires Node.js 22 and Python 3.12 or newer.
 
 ```bash
 npm ci
-python3 scripts/verify.py
-python3 scripts/build.py
-python3 -m http.server 8085 --directory dist
-```
-
-`dist/` is the static website. `mobile-dist/` is the shared mobile runtime. Original PNGs remain in `asset-intake/v6/`; optimized assets live in `assets/v6/`. Reference folders, previous releases, dependencies and toolchains are excluded from release archives.
-
-## Tablet preview APK
-
-The compiled file is `releases/Lensmake-V7.1.0-preview.apk`. It uses a local preview signing key and application ID `com.lensmake.eyewearstudio.preview`, so it can coexist with a future production app. Android 8 or newer is required. Compilation, integrity, alignment and v2/v3 signatures have been checked. Physical-device testing remains pending.
-
-The SDK-only shell in `android-preview/` packages the shared web app without downloading Gradle. It supports local HTTPS asset delivery, DOM storage, IndexedDB, system file selection, Android Back navigation, external links and native receipt printing. These native interactions still need device acceptance testing.
-
-```bash
-# Requires JDK 21 and Android SDK platform 35 / build-tools 35.0.0.
-python3 scripts/build_preview_apk.py
-```
-
-The script discovers installed project tools or uses `JAVA_HOME` and `ANDROID_HOME`. It does not fetch missing dependencies. The original Capacitor configuration and GitHub workflow remain the production-build path; they produce a debug APK and unsigned AAB after networked checks succeed. Do not use the preview signing key for production.
-
-## Images and offline use
-
-Campaign, membership and brand artwork, frame photography and seven authentic contact-lens pack photos are bundled. Source URLs and checksums are retained in data/. Public image downloads use no Shopify credentials. Prescriptions remain local to IndexedDB.
-
-```bash
-python3 scripts/download_assets.py
-python3 scripts/build_preview_apk.py
-```
-
-Public assets use the website cache. Prescriptions remain in IndexedDB and are not submitted to a server. Brand provenance is in `data/v6-brand-provenance.json`; several raster logos are suitable only for compact tiles.
-
-## Checks and release status
-
-```bash
-python3 scripts/audit.py
-python3 scripts/verify.py
-npx playwright install chromium
+npm test
 npm run build
-npm run test:browser
+npm run check:release
+npm run serve
 ```
 
-Controller, commerce, syntax, CSS grammar and asset checks pass. The release build also verifies APK integrity, alignment and signatures. Local Chrome exited before page loading; the browser interface blocked local file previews. Prepared browser tests have not passed a rendered run in this session. See QA-V7.md for exact results and tablet acceptance steps.
+Open `http://localhost:8085` for the website or `http://localhost:8085/app.html` for the direct app. The server exposes only `dist/`. Use `python3 app.py --lan` when intentionally testing on another device on the same network.
 
-The folder is not yet a Git repository. Its .git path is write-protected in this session. No commit, push or deployment is claimed. `docs/V7-Git-handoff.md` describes the remaining handoff.
+## Deploy
 
-## Architecture
+Add this repository to GitHub Desktop and publish it to the desired GitHub repository. In repository Settings, set Pages to **GitHub Actions**. Pushing `main` runs validation and publishes only `dist/` after the checks pass.
+
+[GitHub setup](docs/GITHUB_SETUP.md) covers preserving the included commits. [Android delivery](docs/ANDROID.md) describes preview updates, signing secrets and APK/AAB builds. [Testing](docs/TESTING.md) distinguishes executed checks from pending CI validation.
+
+## Build outputs
+
+| Output | Purpose |
+| --- | --- |
+| `dist/` | Static website with device-view toolbar |
+| `mobile-dist/` | Shared application without the toolbar |
+| `releases/Lensmake-V7.2.0-preview.apk` | Locally signed tablet update, when built |
+| GitHub Android artifacts | Debug APK or signed APK/AAB, depending on configured secrets |
+
+```bash
+npm run audit:source
+npx playwright install chromium
+npm run test:browser
+npm run release:package
+```
+
+The included local APK retains the V7.1.0 preview application ID and signer. The Capacitor production application uses a separate ID. Signing material is never included in source control or release archives.
+
+## Source layout
 
 | Path | Responsibility |
 | --- | --- |
-| `app.html`, `index.html`, `styles/` | Shared markup and responsive presentation |
-| `data/lensmake_catalog.js` | Catalog, campaigns and style guidance |
-| `scripts/app_controller.js` | Rendering, navigation and interactions |
-| `scripts/commerce.js` | Validation and immutable order records |
-| `scripts/attachments.js` | Local prescription attachments |
-| `assets/v6/` | Supplied artwork and brand identities |
-| `sw.js` | Public asset caching |
-| `android-preview/` | Android preview host |
-| `scripts/build_preview_apk.py` | Offline SDK compilation and signature checks |
-| `capacitor.config.json`, `.github/workflows/` | Networked release workflows |
+| `index.html`, `styles/platform.css`, `scripts/web_platform.js` | Website device views |
+| `app.html`, `styles/app.css`, `scripts/app_controller.js` | Shared application |
+| `scripts/commerce.js`, `scripts/attachments.js` | Local commerce and attachment storage |
+| `data/`, `assets/`, `Logo-Brandkit/` | Catalogue, image provenance and bundled artwork |
+| `android-preview/` | SDK-only host for the existing tablet preview |
+| `scripts/`, `tests/`, `.github/workflows/` | Build, validation and deployment |
+
+Third-party rights and asset provenance are described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). No general open-source licence is granted for the application or supplied brand artwork by this package.
