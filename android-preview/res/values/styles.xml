@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><style name="LensmakeTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+<item name="android:windowBackground">#033540</item>
+<item name="android:statusBarColor">#033540</item>
+<item name="android:navigationBarColor">#033540</item>
+<item name="android:windowLightStatusBar">false</item>
+<item name="android:windowLightNavigationBar">false</item>
+<item name="android:fontFamily">sans</item>
+</style></resources>

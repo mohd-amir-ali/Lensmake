@@ -1,0 +1,65 @@
+[
+  {
+    "productId": "lm-contact-acuvue",
+    "sourcePage": "https://lensmake.com/products/acuvue-oasys-1-day-with-hydraluxe-technology-daily-disposable-contact-lenses",
+    "remoteUrl": "https://lensmake.com/cdn/shop/files/Acuvue-Oasys-hy-30.jpg?v=1776493164&width=500",
+    "localPath": "assets/contact-lenses/Acuvue-Oasys-hy-30.jpg",
+    "checkedOn": "2026-11-21",
+    "priceMode": "Reference/demo only, not live pricing",
+    "notes": "Public Lensmake product imagery. No Shopify credentials or inventory synchronization."
+  },
+  {
+    "productId": "acuvue-oasys-6",
+    "sourcePage": "https://lensmake.com/products/acuvue-oasys-with-hydraclear-plus-two-weeks-disposable-contact-lenses",
+    "remoteUrl": "https://lensmake.com/cdn/shop/files/Acuvue-Oasys-6.jpg?v=1776491362&width=800",
+    "localPath": "assets/contact-lenses/Acuvue-Oasys-6.jpg",
+    "checkedOn": "2026-11-21",
+    "priceMode": "Reference/demo only, not live pricing",
+    "notes": "Public Lensmake product imagery. No Shopify credentials or inventory synchronization."
+  },
+  {
+    "productId": "acuvue-moist-10",
+    "sourcePage": "https://lensmake.com/products/1-day-acuvue-moist-daily-disposable-contact-lenses",
+    "remoteUrl": "https://lensmake.com/cdn/shop/files/1-Day-Acuvue-Moist-10.jpg?v=1776492580&width=800",
+    "localPath": "assets/contact-lenses/1-Day-Acuvue-Moist-10.jpg",
+    "checkedOn": "2026-11-21",
+    "priceMode": "Reference/demo only, not live pricing",
+    "notes": "Public Lensmake product imagery. No Shopify credentials or inventory synchronization."
+  },
+  {
+    "productId": "acuvue-vita-6",
+    "sourcePage": "https://lensmake.com/products/acuvue-vita-monthly-disposable-contact-lenses",
+    "remoteUrl": "https://lensmake.com/cdn/shop/files/Acuvue-vite.jpg?v=1776491925&width=800",
+    "localPath": "assets/contact-lenses/Acuvue-vite.jpg",
+    "checkedOn": "2026-11-21",
+    "priceMode": "Reference/demo only, not live pricing",
+    "notes": "Public Lensmake product imagery. No Shopify credentials or inventory synchronization."
+  },
+  {
+    "productId": "biomedics-now",
+    "sourcePage": "https://lensmake.com/products/coopervision-biomedics-now-monthly-disposable-contact-lenses",
+    "remoteUrl": "https://lensmake.com/cdn/shop/files/CooperVision-Biomedics-Now-1.jpg?v=1776420987&width=500",
+    "localPath": "assets/contact-lenses/CooperVision-Biomedics-Now-1.jpg",
+    "checkedOn": "2026-11-21",
+    "priceMode": "Reference/demo only, not live pricing",
+    "notes": "Public Lensmake product imagery. No Shopify credentials or inventory synchronization."
+  },
+  {
+    "productId": "freshlook-daily",
+    "sourcePage": "https://lensmake.com/products/freshlook-one-day-10-lens-per-box-contact-lenses",
+    "remoteUrl": "https://lensmake.com/cdn/shop/files/freshlook-oneday.webp?v=1774605066&width=1080",
+    "localPath": "assets/contact-lenses/freshlook-oneday.webp",
+    "checkedOn": "2026-11-21",
+    "priceMode": "Reference/demo only, not live pricing",
+    "notes": "Public Lensmake product imagery. No Shopify credentials or inventory synchronization."
+  },
+  {
+    "productId": "lm-contact-lacquer",
+    "sourcePage": "https://lensmake.com/products/lacquer-weekly-color-contact-lenses",
+    "remoteUrl": "https://lensmake.com/cdn/shop/files/Lacquer.jpg?v=1775637548&width=800",
+    "localPath": "assets/contact-lenses/Lacquer.jpg",
+    "checkedOn": "2026-11-21",
+    "priceMode": "Reference/demo only, not live pricing",
+    "notes": "Public Lensmake product imagery. No Shopify credentials or inventory synchronization."
+  }
+]

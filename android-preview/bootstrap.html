@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lensmake</title>
+<style>html,body{margin:0;background:#033540;color:#fff;font-family:sans-serif;height:100%;}body{display:grid;place-items:center;}</style></head>
+<body><img src="https://localhost/Logo-Brandkit/logos/dark/lensmake-horizontal.svg" alt="Lensmake" style="width:240px;max-width:75vw"><script>
+(async function(){
+  // Packaged assets are already offline. Clear only obsolete public web caches.
+  // Orders, preferences and IndexedDB prescription attachments are retained.
+  try {
+    if('serviceWorker' in navigator){
+      var registrations=await navigator.serviceWorker.getRegistrations();
+      await Promise.all(registrations.map(function(registration){return registration.unregister();}));
+    }
+    if('caches' in window){
+      var names=await caches.keys();
+      await Promise.all(names.filter(function(name){return /^lensmake-(public|cache)-/.test(name);}).map(function(name){return caches.delete(name);}));
+    }
+  } catch(error) { /* Continue with packaged assets when web caches are unavailable. */ }
+  location.replace('https://localhost/index.html?build=70100');
+})();
+</script></body></html>

@@ -1,0 +1,28 @@
+{
+  "createdOn": "2026-11-21",
+  "kind": "AI-generated campaign photography; not product-reference photographs",
+  "aspectRatio": "3:2",
+  "rendering": "Image height preserved; right aligned within unified banner; HTML text overlay",
+  "campaigns": [
+    {
+      "name": "eyewear",
+      "desktop": "Logo-Brandkit/banners/v5-1/hero-eyewear-1536.jpg",
+      "compact": "Logo-Brandkit/banners/v5-1/hero-eyewear-768.jpg"
+    },
+    {
+      "name": "craft",
+      "desktop": "Logo-Brandkit/banners/v5-1/hero-craft-1536.jpg",
+      "compact": "Logo-Brandkit/banners/v5-1/hero-craft-768.jpg"
+    },
+    {
+      "name": "contacts",
+      "desktop": "Logo-Brandkit/banners/v5-1/hero-contacts-1536.jpg",
+      "compact": "Logo-Brandkit/banners/v5-1/hero-contacts-768.jpg"
+    },
+    {
+      "name": "sunglasses",
+      "desktop": "Logo-Brandkit/banners/v5-1/hero-sunglasses-1536.jpg",
+      "compact": "Logo-Brandkit/banners/v5-1/hero-sunglasses-768.jpg"
+    }
+  ]
+}

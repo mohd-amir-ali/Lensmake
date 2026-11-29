@@ -1,0 +1,206 @@
+[
+  {
+    "path": "heroes/home-01-everyday-wide.png",
+    "requested": [
+      2880,
+      1080
+    ],
+    "width": 2048,
+    "height": 768,
+    "bytes": 2313543,
+    "sha256": "c822b1ed21f3f33306afb2a26743865c4d558a4fc510881a9f3c42b9b63f4878",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "heroes/home-01-everyday-mobile.png",
+    "requested": [
+      1440,
+      1200
+    ],
+    "width": 1374,
+    "height": 1145,
+    "bytes": 2295891,
+    "sha256": "e3ee60b8cea6e9a8c503ead74a9552c21f476660405c05b29b24d569831ab576",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "heroes/home-02-craft-wide.png",
+    "requested": [
+      2880,
+      1080
+    ],
+    "width": 2048,
+    "height": 768,
+    "bytes": 2212335,
+    "sha256": "cfa3b5851f092984d67be0498e5d44f201124db1073c0a71518e6b120d1fd0ed",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "heroes/home-02-craft-mobile.png",
+    "requested": [
+      1440,
+      1200
+    ],
+    "width": 1374,
+    "height": 1145,
+    "bytes": 2019913,
+    "sha256": "9d723cd70402c637376f9f5d2cae0f49e0907d61d0d0541e04425b326758da4a",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "heroes/home-03-contacts-wide.png",
+    "requested": [
+      2880,
+      1080
+    ],
+    "width": 2048,
+    "height": 768,
+    "bytes": 1737462,
+    "sha256": "da273bb3430370c9696db3ba5d9c5d4f324ec06afd287a5e32ace0e3ef7f9b50",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "heroes/home-03-contacts-mobile.png",
+    "requested": [
+      1440,
+      1200
+    ],
+    "width": 1374,
+    "height": 1145,
+    "bytes": 1861743,
+    "sha256": "e1e972fea4a9c5cf4b367f7f6e0e1a321e93b617d86ec8513944f8317c127063",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "heroes/home-04-donation-wide.png",
+    "requested": [
+      2880,
+      1080
+    ],
+    "width": 2048,
+    "height": 768,
+    "bytes": 1961063,
+    "sha256": "08c4b8787f3e5e12c8b30a450e0a0b3e182ac248735855fd0b505bffa2f87ddf",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "heroes/home-04-donation-mobile.png",
+    "requested": [
+      1440,
+      1200
+    ],
+    "width": 1374,
+    "height": 1145,
+    "bytes": 1919633,
+    "sha256": "09d502d4c56565b69c6b566bc2bf3805fc3e4b2a324f3c3071582804a90b06b8",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "sections/section-shop-wide.png",
+    "requested": [
+      2400,
+      800
+    ],
+    "width": 2172,
+    "height": 724,
+    "bytes": 1792526,
+    "sha256": "ca57af187383fe2ea0008df99df594a8b9cfb326dfabcedf8d5483387a10b78d",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "sections/section-shop-mobile.png",
+    "requested": [
+      1200,
+      800
+    ],
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1869838,
+    "sha256": "683fdc47dc2c237e3c6a451d5c8b0f2622e902e878939b72106aa9891937ff31",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "sections/section-fit-wide.png",
+    "requested": [
+      2400,
+      800
+    ],
+    "width": 2172,
+    "height": 724,
+    "bytes": 1936342,
+    "sha256": "0022ce330ef50a30161f130049dfc3b0b7562ed3084101b2f356646960a2cf7b",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "sections/section-fit-mobile.png",
+    "requested": [
+      1200,
+      800
+    ],
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1916723,
+    "sha256": "869ce7cb09b3197203869ff2b4bcae2cc969d907825b19ff06630c50d0cdb053",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "sections/section-care-wide.png",
+    "requested": [
+      2400,
+      800
+    ],
+    "width": 2172,
+    "height": 724,
+    "bytes": 1914813,
+    "sha256": "745f0855ff3ef5bc207189dc568c67811e60350ca4d191138d18835238dab435",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "sections/section-care-mobile.png",
+    "requested": [
+      1200,
+      800
+    ],
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2024865,
+    "sha256": "c870282a9e1c5fd613c076529ffd85d3da19e8387c888e5e308d110d14b131c2",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "membership-optional/membership-silver.png",
+    "requested": [
+      1800,
+      600
+    ],
+    "width": 2172,
+    "height": 724,
+    "bytes": 1612193,
+    "sha256": "0a9bfa023a498dc2895a4fa3058056ed467c087325162bbb769832b07deaa86c",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "membership-optional/membership-gold.png",
+    "requested": [
+      1800,
+      600
+    ],
+    "width": 2172,
+    "height": 724,
+    "bytes": 1904265,
+    "sha256": "348ea162613f7e3c80cda30786d18ca1291a8ecb7610837682b22b7ad92c7d4d",
+    "ratio_difference_percent": 0.0
+  },
+  {
+    "path": "membership-optional/membership-platinum.png",
+    "requested": [
+      1800,
+      600
+    ],
+    "width": 2172,
+    "height": 724,
+    "bytes": 1753758,
+    "sha256": "5748d1fcfafa819002ebd6ce5615654a7851acec948f8035418ace440596577c",
+    "ratio_difference_percent": 0.0
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "name": "lensmake-eyewear-studio",
+  "version": "7.1.0",
+  "description": "Lensmake Modern Eyewear Tech & Optical Commerce Application",
+  "private": true,
+  "scripts": {
+    "audit:source": "python3 scripts/audit.py",
+    "serve": "python3 app.py",
+    "android:prepare": "npm run build && npx cap sync android",
+    "build": "python3 scripts/build.py",
+    "test": "python3 scripts/verify.py",
+    "assets:download": "python3 scripts/download_assets.py",
+    "test:browser": "playwright test",
+    "android:demo": "python3 scripts/build_tablet.py",
+    "android:preview": "python3 scripts/build_preview_apk.py"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11",
+    "@playwright/test": "1.56.1",
+    "css-tree": "3.2.1"
+  }
+}

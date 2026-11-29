@@ -1,0 +1,8 @@
+{
+  "appId": "com.lensmake.eyewearstudio",
+  "appName": "Lensmake",
+  "webDir": "mobile-dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

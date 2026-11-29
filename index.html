@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-booting="true">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lensmake | Eyewear & Contact Lenses</title>
+  <meta name="description" content="Everything you need for your Eyes. 25 authentic Lensmake eyewear models, 4-step prescription customizer, face-shape fit studio, and optical lab tracking." />
+  <meta name="theme-color" content="#033540" />
+  <script>if(window.LensmakePreview)document.documentElement.setAttribute("data-native-shell","true");</script>
+  <style>html[data-booting="true"]{background:#033540}html[data-booting="true"] .app-shell{visibility:hidden}#splash-overlay.visible{display:flex;position:fixed;inset:0;z-index:1601;background:#033540;color:#fff;align-items:center;justify-content:center}</style>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="Logo-Brandkit/icons/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="Logo-Brandkit/icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="Logo-Brandkit/icons/apple-touch-icon-180.png" />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+
+  <!-- Official Brand Splash Overlay -->
+  <div id="splash-overlay" class="fullscreen-overlay visible" role="status" aria-label="Loading Lensmake">
+    <div class="splash-box">
+      <img class="splash-lockup" src="Logo-Brandkit/logos/dark/lensmake-horizontal.svg" alt="Lensmake" />
+      <div style="font-size:11.5px;color:#BDD0D5;margin-top:8px;letter-spacing:0.08em;">40+ YEARS OF OPTICAL EXPERTISE</div>
+      <div class="splash-bar-track"><div id="splash-bar-fill" class="splash-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Prefilled Demo Sign-In Overlay -->
+  <div id="auth-overlay" class="fullscreen-overlay" role="dialog" aria-modal="true" aria-label="Lensmake Demo Sign In">
+    <div class="auth-card">
+      <div style="margin-bottom:14px;">
+        <img src="Logo-Brandkit/logos/light/lensmake-horizontal.svg" alt="Lensmake" style="height:30px;width:auto;display:block;margin-bottom:6px;" />
+        <div style="font-size:12px;color:#536A70;">Optical Commerce & Prescription Studio</div>
+      </div>
+      <p style="font-size:12.5px;color:#536A70;margin-bottom:14px;">Make yourself at home. Choose the name you would like us to use, or browse as a guest. This preview saves your profile and orders on this device. It does not create an online account.</p>
+      <form id="demo-auth-form" style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <label class="form-label" for="auth-name" style="color:#032B34;">What should we call you?</label>
+          <input id="auth-name" class="form-input" type="text" placeholder="Your preferred name" maxlength="40" autocomplete="nickname" required style="background:#F4F8F9;color:#032B34;" />
+        </div>
+        <div>
+          <label class="form-label" for="auth-email" style="color:#032B34;">Demo Email</label>
+          <input id="auth-email" class="form-input" type="email" value="demo@lensmake.com" required style="background:#F4F8F9;color:#032B34;" />
+        </div>
+        <div>
+          <label class="form-label" for="auth-pass" style="color:#032B34;">Demo Password</label>
+          <input id="auth-pass" class="form-input" type="password" value="lensmake@2026" required style="background:#F4F8F9;color:#032B34;" />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;margin-top:4px;">Enter Lensmake Studio</button>
+      </form>
+      <button class="btn-secondary" id="browse-guest">Browse as guest</button>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <div class="promo-ribbon">
+      <span><strong class="promo-gold">FREE 1.56 Rx Lenses</strong> Included</span>
+      <span>|</span>
+      <span>Code <strong class="promo-gold">LENS15</strong> for 15% Off</span>
+      <span class="promo-desktop-only">| 90-Day No-Cost Rx Remake Warranty</span>
+    </div>
+
+    <header class="app-topbar">
+      <div id="brand-home-btn" class="brand-lockup" role="button" tabindex="0" aria-label="Lensmake Home">
+        <img id="brand-logo-img" class="brand-logo-svg" src="Logo-Brandkit/logos/light/lensmake-horizontal.svg" alt="Lensmake" />
+      </div>
+
+      <div class="topbar-right">
+        <div id="currency-dropdown" class="currency-dropdown">
+          <button id="currency-trigger" type="button" class="currency-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span id="currency-trigger-label">USD $</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="currency-menu" class="currency-menu" role="listbox"></div>
+        </div>
+        <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="Toggle Light or Dark Mode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button id="header-wish-btn" type="button" class="icon-btn" aria-label="Wishlist">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span id="wish-badge" class="badge-counter">0</span>
+        </button>
+        <button id="header-cart-btn" type="button" class="icon-btn" aria-label="Shopping Bag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span id="cart-badge" class="badge-counter">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="demo-status" id="connection-status" role="status" hidden></div>
+    <main id="screen-viewport" class="screen-viewport">
+
+      <!-- VIEW 1: HOME -->
+      <section id="view-home" class="app-view active">
+        <div class="home-welcome"><h2 id="home-greeting">Find your next favourite frame.</h2><p>Ready to make your look your own?</p></div>
+        <div class="home-search-wrap">
+          <span class="home-search-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input id="home-search-input" class="home-search-input" type="search" autocomplete="off" placeholder="Search Blue Jack, Zoe Miller, Kids, Sunglasses..." />
+          <div id="home-search-results" class="search-autocomplete"></div>
+        </div>
+
+        <div id="hero-carousel" class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Explore Lensmake collections">
+          <div id="hero-track" class="hero-track"></div>
+          <div class="hero-footer">
+            <div id="hero-dots" class="hero-dots" role="group" aria-label="Choose a campaign"></div>
+            
+          </div>
+        </div>
+
+        <!-- Visual Category Rail with Real Product Thumbnails -->
+        <div id="home-visual-cats" class="visual-cat-rail"></div>
+
+        <!-- Lensmake Gold Membership Pass Strip -->
+        <div id="home-membership-strip" class="gold-pass-strip"></div>
+
+        <div>
+          <div class="section-row-nowrap" style="margin-bottom:10px;">
+            <div style="min-width:0;">
+              <h2 class="section-title">Featured Eyewear</h2>
+              <p class="section-sub">Find your frame. Explore every angle and color.</p>
+            </div>
+            <button type="button" class="btn-secondary" style="padding:6px 10px;font-size:11px;flex-shrink:0;" data-hero-cat="All">Explore all</button>
+          </div>
+          <div id="home-featured-grid" class="product-grid"></div>
+        </div>
+
+        <section aria-label="Contact lens collections"><div class="section-row"><div><p class="eyebrow">Everyday essentials</p><h2 class="section-title">A fresh perspective</h2><p class="section-sub">Contact lenses from ACUVUE, CooperVision, Alcon and Lacquer.</p></div><button class="btn-secondary" data-hero-cat="Contact Lenses">Shop contacts</button></div><div id="home-contacts-grid" class="product-grid" style="margin-top:16px;"></div></section>
+        <!-- Official Optical & Contact Lens Partner Wordmarks -->
+        <div class="surface-card" style="padding:14px;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;text-align:center;">Explore optical brands</div>
+          <div id="home-partners-strip" class="brand-marquee"></div>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-tile">
+            <span class="trust-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><strong style="font-size:11.5px;display:block;">40+ Yrs Heritage</strong><span style="font-size:10.5px;color:var(--text-muted);">Park Ridge Lab</span></div>
+          </div>
+          <div class="trust-tile">
+            <span class="trust-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <div><strong style="font-size:11.5px;display:block;">90-Day Rx Remake</strong><span style="font-size:10.5px;color:var(--text-muted);">No-Cost Warranty</span></div>
+          </div>
+          <div class="trust-tile">
+            <span class="trust-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+            <div><strong style="font-size:11.5px;display:block;">5-10 Day Shipping</strong><span style="font-size:10.5px;color:var(--text-muted);">7 Global Currencies</span></div>
+          </div>
+          <div class="trust-tile">
+            <span class="trust-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <div><strong style="font-size:11.5px;display:block;">Free 1.56 Lenses</strong><span style="font-size:10.5px;color:var(--text-muted);">Single Vision Rx</span></div>
+          </div>
+        </div>
+
+        <div class="impact-banner">
+          <div style="font-size:10.5px;font-weight:700;color:#F4B63E;letter-spacing:0.08em;">LENSMAKE SOCIAL IMPACT</div>
+          <h2 style="font-family:var(--font-heading);font-size:19px;line-height:1.22;">Eyes for All: Free Eyeglasses & Frame Donations</h2>
+          <p style="font-size:12.5px;color:#D7EFF6;">Supporting eligible K-12 students, seniors, and families with lab-crafted prescription eyewear.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-gold" data-efa-open="apply">Apply Free Eyeglasses</button>
+            <button type="button" class="btn-secondary" style="background:rgba(255,255,255,0.12);color:#FFFFFF;border-color:rgba(255,255,255,0.32);" data-efa-open="donate">Donate Frames</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-row" style="margin-bottom:10px;">
+            <h2 class="section-title">Optical Guides</h2>
+          </div>
+          <div id="home-guides-grid" class="two-col-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SHOP CATALOG -->
+      <section id="view-shop" class="app-view">
+        <div class="section-banner"><picture><source media="(max-width: 639px)" srcset="assets/v6/sections/section-shop-mobile.jpg"><img src="assets/v6/sections/section-shop-wide.jpg" alt="" width="2172" height="724" loading="lazy"></picture><div><h2>Your next signature look.</h2><p>Explore frames, shades and everyday essentials.</p></div></div>
+        <div class="section-row">
+          <div>
+            <h2 class="section-title">Eyewear & Contact Catalog</h2>
+            <p class="section-sub" id="shop-results-count">32 products in the curated catalog</p>
+          </div>
+          <div style="display:flex;gap:7px;width:100%;max-width:460px;">
+            <input id="shop-search-input" class="form-input" style="flex:1;" type="search" placeholder="Search model code, brand, color..." />
+            <button type="button" class="btn-secondary" id="open-shop-filters-btn" style="padding:8px 11px;">Filter & Sort</button>
+          </div>
+        </div>
+
+        <div id="shop-category-rail" class="pill-rail"></div>
+        <div id="shop-shape-rail" class="pill-rail"></div>
+        <div id="shop-product-grid" class="product-grid"></div>
+      </section>
+
+      <!-- VIEW 3: FIT ADVISOR & VIRTUAL TRY-ON STUDIO -->
+      <section id="view-fit" class="app-view">
+        <div class="section-banner"><picture><source media="(max-width: 639px)" srcset="assets/v6/sections/section-fit-mobile.jpg"><img src="assets/v6/sections/section-fit-wide.jpg" alt="" width="2172" height="724" loading="lazy"></picture><div><h2>Find your kind of frame.</h2><p>Play with shape. Discover your style.</p></div></div>
+        <div>
+          <h2 class="section-title">Find your frame style</h2>
+          <p class="section-sub">Explore frame shapes and colors using an illustrated style guide. This is not a measured fitting or camera try-on.</p>
+        </div>
+
+        <div id="fit-shape-pills" class="pill-rail"></div>
+        <div id="fit-shape-summary" class="surface-card"></div>
+        <div class="surface-card fit-filters"><div><label class="form-label" for="fit-frame-shape">Frame shape</label><select id="fit-frame-shape" class="form-select"></select></div><div><label class="form-label" for="fit-frame-style">Frame style</label><select id="fit-frame-style" class="form-select"><option value="All">All styles</option><option value="Everyday">Everyday</option><option value="Statement">Statement</option><option value="Sun">Sun</option></select></div></div>
+        <div id="tryon-studio-stage" class="surface-card"></div>
+
+        <div>
+          <h3 class="section-title" style="font-size:16px;margin-bottom:10px;">Recommended for Your Face Shape</h3>
+          <div id="fit-recommended-grid" class="product-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: CARE, LAB TRACKER, WARRANTY & CORPORATE -->
+      <section id="view-care" class="app-view">
+        <div class="section-banner"><picture><source media="(max-width: 639px)" srcset="assets/v6/sections/section-care-mobile.jpg"><img src="assets/v6/sections/section-care-wide.jpg" alt="" width="2172" height="724" loading="lazy"></picture><div><h2>Care beyond the frame.</h2><p>Your eyewear journey, thoughtfully supported.</p></div></div>
+        <div>
+          <h2 class="section-title">Optical Lab, Warranty & Programs</h2>
+          <p class="section-sub">Explore order stages and save care requests. These demonstration services are not connected to an optical center.</p>
+        </div>
+
+        <div class="surface-card">
+          <div class="section-row" style="margin-bottom:12px;">
+            <div>
+              <h3 style="font-family:var(--font-heading);font-size:16px;">5-Stage Optical Lab Order Tracker</h3>
+              <p style="font-size:12px;color:var(--text-secondary);">1-hour modification window | 90-day no-cost prescription change warranty.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="lab-order-select" class="form-select" style="width:auto;min-width:210px;"></select>
+              <button type="button" class="btn-secondary" id="open-warranty-btn" style="padding:8px 11px;font-size:11.5px;">90-Day Rx Claim</button>
+            </div>
+          </div>
+          <div id="lab-tracker-body"></div>
+        </div>
+
+        <div>
+          <h3 class="section-title" style="font-size:16px;margin-bottom:10px;">Corporate Eyewear Programs</h3>
+          <div id="care-corporate-grid" class="three-col-grid"></div>
+        </div>
+
+        <div>
+          <h3 class="section-title" style="font-size:16px;margin-bottom:10px;">Eye exam center previews</h3>
+          <div id="authorized-centers-list" class="two-col-grid"></div>
+        </div>
+
+        <div>
+          <h3 class="section-title" style="font-size:16px;margin-bottom:10px;">Optical Knowledge Base</h3>
+          <div id="care-guides-list" class="two-col-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: PROFILE, MEMBERSHIP, SAVED RX & WISHLIST -->
+      <section id="view-profile" class="app-view">
+        <div class="surface-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div id="profile-initials" style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#033540,#08505F);color:#F4B63E;font-family:var(--font-heading);font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;">MA</div>
+            <div>
+              <h2 id="profile-display-name" style="font-family:var(--font-heading);font-size:17px;">Mohd Amir Ali</h2>
+              <div id="profile-display-email" style="font-size:12.5px;color:var(--text-secondary);">demo@lensmake.com</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="profile-theme-btn" type="button" class="btn-secondary">Midnight Dark</button>
+            <button id="profile-signout-btn" type="button" class="btn-secondary">Switch Demo</button>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="section-row" style="margin-bottom:10px;">
+            <div>
+              <h3 style="font-family:var(--font-heading);font-size:16px;">Lensmake Membership & Loyalty Rewards</h3>
+              <p style="font-size:12px;color:var(--text-secondary);" id="profile-loyalty-summary">Active Tier: Gold | 420 Loyalty Points</p>
+            </div>
+          </div>
+          <div id="profile-membership-tiers" class="three-col-grid"></div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="surface-card">
+            <h3 style="font-family:var(--font-heading);font-size:15.5px;margin-bottom:10px;">Saved Optical Prescription & Photo Upload</h3>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px;">
+              <div><label class="form-label">OD Sphere</label><input id="profile-rx-odSph" class="form-input" /></div>
+              <div><label class="form-label">OD Cyl</label><input id="profile-rx-odCyl" class="form-input" /></div>
+              <div><label class="form-label">OD Axis</label><input id="profile-rx-odAxis" class="form-input" /></div>
+              <div><label class="form-label">OS Sphere</label><input id="profile-rx-osSph" class="form-input" /></div>
+              <div><label class="form-label">OS Cyl</label><input id="profile-rx-osCyl" class="form-input" /></div>
+              <div><label class="form-label">OS Axis</label><input id="profile-rx-osAxis" class="form-input" /></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:flex-end;margin-bottom:10px;">
+              <div style="flex:1;"><label class="form-label">PD (mm)</label><input id="profile-rx-pd" class="form-input" /></div>
+              <button id="profile-save-rx-btn" type="button" class="btn-primary">Save Rx</button>
+            </div>
+            <div style="padding:10px;border-radius:10px;background:var(--bg-subtle);border:1px dashed var(--border-light);display:flex;flex-direction:column;gap:7px;">
+              <label class="form-label" for="profile-rx-upload" style="margin:0;">Save Prescription Image or PDF (up to 5 MB)</label>
+              <input id="profile-rx-upload" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" style="font-size:12px;" />
+              <div id="profile-rx-photo-status" style="font-size:11.5px;color:var(--text-secondary);">No prescription photo attached yet.</div>
+              <label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;margin-top:2px;cursor:pointer;">
+                <input id="profile-rx-reminder" type="checkbox" checked />
+                <span>Save annual eye-review preference (no notification)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <h3 style="font-family:var(--font-heading);font-size:15.5px;margin-bottom:10px;">Eye Exam Requests</h3>
+            <div id="profile-bookings-list"></div>
+          </div>
+        </div>
+
+        <div class="surface-card"><h3 class="section-title">Your care requests</h3><p class="fine-print">Demo requests saved on this device.</p><div id="profile-requests-list"></div></div>
+        <div class="surface-card"><h3>Device data</h3><p class="fine-print">This shared demo profile keeps its data in this browser. Clear it before handing the device to someone else.</p><button id="clear-device-data" class="text-button danger">Clear demo data and attachments</button></div>
+        <div>
+          <h3 class="section-title" style="font-size:16px;margin-bottom:10px;">Saved Wishlist Eyewear</h3>
+          <div id="profile-wishlist-grid" class="product-grid"></div>
+        </div>
+      <div class="surface-card"><h2 class="section-title">Settings &amp; about</h2><details class="playback-preferences"><summary>Display preferences</summary><label for="brand-playback">Brand showcase</label><select id="brand-playback" class="form-select"><option value="auto">Scrolling</option><option value="still">Still</option></select><p class="fine-print">Your device accessibility settings are always respected.</p></details><p class="fine-print">Lensmake 7.1.0 | Build 70100. Local preview. Profile, orders and membership selections stay on this device. No live checkout or online account.</p></div>
+      </section>
+
+    </main>
+
+    <!-- Floating Compare 2 Frames Dock -->
+    <div id="compare-dock" class="compare-dock">
+      <span id="compare-dock-label">Compare (0/2)</span>
+      <button type="button" class="btn-gold" id="compare-open-btn" style="padding:5px 11px;font-size:11px;border-radius:99px;">Compare Now</button>
+      <button type="button" id="compare-clear-btn" style="background:none;border:none;color:#D7EFF6;font-size:11px;cursor:pointer;font-weight:700;">Clear</button>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="bottom-nav-btn active" data-nav="home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-nav="shop">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4"/><path d="M2 14V9a2 2 0 0 1 2-2h1"/><path d="M22 14V9a2 2 0 0 0-2-2h-1"/></svg>
+        <span>Shop</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-nav="fit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Fit Studio</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-nav="care">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>Lab & Care</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-nav="profile">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Universal Modal Sheet -->
+  <div id="app-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="app-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="app-modal-title" style="font-family:var(--font-heading);font-size:16.5px;">Lensmake</h3>
+        <button id="app-modal-close" type="button" class="modal-close-btn" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="app-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F4B63E" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- Printable A4 Optical Rx & Receipt Mount -->
+  <div id="standalone-print-mount"></div>
+
+  <aside id="membership-celebration" class="membership-celebration" hidden aria-label="Membership update"><div id="membership-message" role="status" aria-live="polite"></div><button type="button" id="dismiss-celebration" aria-label="Dismiss membership update">Close</button></aside><div id="membership-confetti" aria-hidden="true"></div>
+  <script src="data/lensmake_catalog.js"></script>
+  <script src="data/asset-map.js"></script>
+  <script src="scripts/commerce.js"></script>
+  <script src="scripts/attachments.js"></script>
+  <script src="scripts/app_controller.js"></script>
+</body>
+</html>

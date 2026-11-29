@@ -1,0 +1,262 @@
+[
+  {
+    "file": "assets/v6/brands/adidas.png",
+    "sourceSize": [
+      339,
+      150
+    ],
+    "deliverySize": [
+      339,
+      150
+    ],
+    "bytes": 12370,
+    "sha256": "e5af802263a2f9b28620c1298a8ff43f2e33dbd9f4bcbcd348b31ea2446d97cb"
+  },
+  {
+    "file": "assets/v6/brands/burberry.png",
+    "sourceSize": [
+      2600,
+      1463
+    ],
+    "deliverySize": [
+      480,
+      270
+    ],
+    "bytes": 14487,
+    "sha256": "a5bb29246588189f08432beedc297824253b68e67bb03328c11c5725401d852e"
+  },
+  {
+    "file": "assets/v6/brands/calvin-klein.png",
+    "sourceSize": [
+      600,
+      600
+    ],
+    "deliverySize": [
+      480,
+      480
+    ],
+    "bytes": 17226,
+    "sha256": "5682f73cbba5da91965bbd2c154b176b310b87142a8b638134ad26e46b48470e"
+  },
+  {
+    "file": "assets/v6/brands/cole-haan.png",
+    "sourceSize": [
+      339,
+      150
+    ],
+    "deliverySize": [
+      339,
+      150
+    ],
+    "bytes": 10798,
+    "sha256": "a8dab8fabae183e7dd84bc842c9b983d8e3514ece1d3de4826a22a27a2f68157"
+  },
+  {
+    "file": "assets/v6/brands/david-beckham.png",
+    "sourceSize": [
+      300,
+      150
+    ],
+    "deliverySize": [
+      300,
+      150
+    ],
+    "bytes": 12826,
+    "sha256": "6607068f1b0f32a3ad2986870a6bcd627065cc7c11a656321e45f5b7ba82209b"
+  },
+  {
+    "file": "assets/v6/brands/dkny.png",
+    "sourceSize": [
+      1080,
+      1080
+    ],
+    "deliverySize": [
+      480,
+      480
+    ],
+    "bytes": 13666,
+    "sha256": "aaa11dda9d5d284721ba49f0ecaf61b2038b49e4c7f7e8d80102a19bf297006c"
+  },
+  {
+    "file": "assets/v6/brands/emporio-armani.png",
+    "sourceSize": [
+      1958,
+      231
+    ],
+    "deliverySize": [
+      480,
+      56
+    ],
+    "bytes": 14192,
+    "sha256": "dfacea0be82d23da6ebc6dfaf0f5cbf9d0e3c86507c879e6c9a549ed0437c461"
+  },
+  {
+    "file": "assets/v6/brands/gap.png",
+    "sourceSize": [
+      339,
+      150
+    ],
+    "deliverySize": [
+      339,
+      150
+    ],
+    "bytes": 6145,
+    "sha256": "840feaae79e3fe3ac5ab5297a380bd9c0e642786e0c0794bcfab37fc9ca9fbf9"
+  },
+  {
+    "file": "assets/v6/brands/guess.png",
+    "sourceSize": [
+      339,
+      150
+    ],
+    "deliverySize": [
+      339,
+      150
+    ],
+    "bytes": 17690,
+    "sha256": "d158bfeeb1f82e4f9b1e098bebcab10c876d34aae5343a01e26a8d9f9f62622d"
+  },
+  {
+    "file": "assets/v6/brands/hugo-boss.png",
+    "sourceSize": [
+      1359,
+      709
+    ],
+    "deliverySize": [
+      480,
+      250
+    ],
+    "bytes": 12332,
+    "sha256": "ddec57e49511add6e7a27e83273b035cb0c478a23e0911d516b3c702c3743b9f"
+  },
+  {
+    "file": "assets/v6/brands/kenneth-cole-new-york.png",
+    "sourceSize": [
+      600,
+      600
+    ],
+    "deliverySize": [
+      480,
+      480
+    ],
+    "bytes": 18498,
+    "sha256": "e9d4dbca7454fa48083980a6de892cd35a51f47cc4590500dc5dc870407380dd"
+  },
+  {
+    "file": "assets/v6/brands/levis.png",
+    "sourceSize": [
+      800,
+      464
+    ],
+    "deliverySize": [
+      480,
+      278
+    ],
+    "bytes": 34389,
+    "sha256": "112ad652c1a5d252614306d153a149cbd3f9e5b6ca3b26ad01bfc08e4510e1a5"
+  },
+  {
+    "file": "assets/v6/brands/ray-ban.png",
+    "sourceSize": [
+      706,
+      367
+    ],
+    "deliverySize": [
+      480,
+      249
+    ],
+    "bytes": 20566,
+    "sha256": "3d659d8eab27e09452f686e943cb79de1057ad7b24c80511579180aff84fcf77"
+  },
+  {
+    "file": "assets/v6/brands/saint-laurent.png",
+    "sourceSize": [
+      339,
+      150
+    ],
+    "deliverySize": [
+      339,
+      150
+    ],
+    "bytes": 15617,
+    "sha256": "e532846368929d19ebf8aa38b6a5249a5cf31fef6f260777e4e945fddaf06b9f"
+  },
+  {
+    "file": "assets/v6/brands/silhouette.png",
+    "sourceSize": [
+      339,
+      150
+    ],
+    "deliverySize": [
+      339,
+      150
+    ],
+    "bytes": 18563,
+    "sha256": "e651181660a4b7f5a6e784052a854f0f5721f1d87d6f9f06c4b5a8476f06bd58"
+  },
+  {
+    "file": "assets/v6/brands/tiffany-co.png",
+    "sourceSize": [
+      470,
+      65
+    ],
+    "deliverySize": [
+      470,
+      65
+    ],
+    "bytes": 4812,
+    "sha256": "7381835f35940cbb86a3b51124db284c6b9797bc27bd3501e5ec4b27fd924d5f"
+  },
+  {
+    "file": "assets/v6/brands/timberland.png",
+    "sourceSize": [
+      339,
+      150
+    ],
+    "deliverySize": [
+      339,
+      150
+    ],
+    "bytes": 17109,
+    "sha256": "85a8db552cdbbf978d85804480508cd2e2b6695ddd23c83f85390352d5674e44"
+  },
+  {
+    "file": "assets/v6/brands/tommy-hilfiger.png",
+    "sourceSize": [
+      800,
+      464
+    ],
+    "deliverySize": [
+      480,
+      278
+    ],
+    "bytes": 11788,
+    "sha256": "bd098066437b9e096a9a68618f44518e633ff9a18715f6f15a1639e06e7a6cb0"
+  },
+  {
+    "file": "assets/v6/brands/versace.png",
+    "sourceSize": [
+      1686,
+      756
+    ],
+    "deliverySize": [
+      480,
+      215
+    ],
+    "bytes": 13950,
+    "sha256": "b2c5604d9e046d7903476c18d269d45b5a68af63496e837a25c72113de701441"
+  },
+  {
+    "file": "assets/v6/brands/victoria-beckham.png",
+    "sourceSize": [
+      1358,
+      1358
+    ],
+    "deliverySize": [
+      480,
+      480
+    ],
+    "bytes": 17255,
+    "sha256": "3bd6ac602e34d0b14b8197bae3a8373146af0114e079b6f89715b6e6a94aed1e"
+  }
+]

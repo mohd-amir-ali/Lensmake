@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Apply V7 version metadata and supplied launcher artwork after cap add/sync."""
+from pathlib import Path
+import re
+import shutil
+import xml.etree.ElementTree as ET
+ROOT=Path(__file__).resolve().parent.parent
+app=ROOT/'android/app'
+if not app.exists(): raise SystemExit('Run npx cap add android first.')
+p=app/'build.gradle';s=p.read_text();s=re.sub(r'versionCode\s+\d+','versionCode 70100',s);s=re.sub(r'versionName\s+"[^"]+"','versionName "7.1.0"',s);p.write_text(s)
+source=ROOT/'Logo-Brandkit/icons/android/res';target=app/'src/main/res'
+for image in source.rglob('*'):
+    if not image.is_file(): continue
+    out=target/image.relative_to(source);out.parent.mkdir(parents=True,exist_ok=True)
+    if image.name=='colors.xml' and out.exists():
+        tree=ET.parse(out);resources=tree.getroot()
+        for color in ET.parse(image).getroot():
+            for old in list(resources):
+                if old.tag==color.tag and old.attrib.get('name')==color.attrib.get('name'):resources.remove(old)
+            resources.append(color)
+        tree.write(out,encoding='utf-8',xml_declaration=True)
+    else:shutil.copy2(image,out)
+    if image.name in ['ic_launcher.png','ic_launcher.xml']:shutil.copy2(out,out.with_name(image.name.replace('ic_launcher','ic_launcher_round')))
+print('Applied Lensmake launcher icons and Android version 7.1.0 (70100).')
