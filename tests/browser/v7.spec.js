@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('preferred name and persistent playback preferences',async({page})=>{
-  await page.goto('/');
+  await page.goto('/app.html');
   await page.locator('#auth-name').fill('Amir');
   await page.getByRole('button',{name:'Enter Lensmake Studio'}).click();
   await expect(page.locator('#home-greeting')).toHaveText('Hi there, Amir!');

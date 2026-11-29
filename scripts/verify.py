@@ -67,6 +67,9 @@ def main():
         subprocess.run([shutil.which('node'),str(ROOT/'scripts/check_styles.js')],cwd=ROOT,check=True)
     else:
         print('CSS block balance checked; install npm dependencies for the full CSS grammar check.')
+    if shutil.which('node'):
+        for name in ['web_platform.test.js','service_worker.test.js']:
+            subprocess.run([shutil.which('node'),str(ROOT/'tests'/name)],cwd=ROOT,check=True)
     for p in sources:run_js('new Function('+json.dumps(p.read_text())+');')
     for name in ['app.html','index.html','android-preview/bootstrap.html']:
         for code in re.findall(r'<script\b[^>]*>(.*?)</script>',(ROOT/name).read_text(),re.S):run_js('new Function('+json.dumps(code)+');')
