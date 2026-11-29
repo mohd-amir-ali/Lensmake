@@ -2,7 +2,7 @@
   "name": "Lensmake",
   "short_name": "Lensmake",
   "description": "Explore frames and contact lenses with device-local demo checkout and care.",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
