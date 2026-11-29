@@ -15,6 +15,6 @@
       await Promise.all(names.filter(function(name){return /^lensmake-(public|cache)-/.test(name);}).map(function(name){return caches.delete(name);}));
     }
   } catch(error) { /* Continue with packaged assets when web caches are unavailable. */ }
-  location.replace('https://localhost/index.html?build=70100');
+  location.replace('https://localhost/index.html?build=70200');
 })();
 </script></body></html>

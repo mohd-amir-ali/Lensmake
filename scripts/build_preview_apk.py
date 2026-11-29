@@ -47,7 +47,7 @@ def main():
         run([java/'bin/keytool','-genkeypair','-keystore',key,'-storepass','android','-keypass','android',
              '-alias','androiddebugkey','-dname','CN=Lensmake Preview,O=Local Development,C=IN',
              '-keyalg','RSA','-keysize','2048','-validity','3650'],env)
-    out = ROOT/'releases/Lensmake-V7.1.0-preview.apk';out.parent.mkdir(exist_ok=True)
+    out = ROOT/'releases/Lensmake-V7.2.0-preview.apk';out.parent.mkdir(exist_ok=True)
     run([tool/'apksigner','sign','--ks',key,'--ks-pass','pass:android','--key-pass','pass:android','--out',out,work/'aligned.apk'],env)
     run([tool/'apksigner','verify','--verbose',out],env)
     run([tool/'zipalign','-c','4',out],env)
@@ -56,7 +56,7 @@ def main():
         for required in ['classes.dex','AndroidManifest.xml','assets/bootstrap.html','assets/public/index.html','assets/public/styles/app.css']:
             assert required in apk.namelist(), required
     summary={'file':out.name,'bytes':out.stat().st_size,'sha256':hashlib.sha256(out.read_bytes()).hexdigest(),
-             'applicationId':'com.lensmake.eyewearstudio.preview','version':'7.1.0','versionCode':70100,'minAndroid':8,
+             'applicationId':'com.lensmake.eyewearstudio.preview','version':'7.2.0','versionCode':70200,'minAndroid':8,
              'signature':'local preview key, not a production signing key','deviceTested':False}
     out.with_suffix('.json').write_text(json.dumps(summary,indent=2)+'\n')
     print('Created and signature-verified: '+str(out))

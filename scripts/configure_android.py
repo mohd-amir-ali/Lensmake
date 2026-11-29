@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parent.parent
 app=ROOT/'android/app'
 if not app.exists(): raise SystemExit('Run npx cap add android first.')
-p=app/'build.gradle';s=p.read_text();s=re.sub(r'versionCode\s+\d+','versionCode 70100',s);s=re.sub(r'versionName\s+"[^"]+"','versionName "7.1.0"',s);p.write_text(s)
+p=app/'build.gradle';s=p.read_text();s=re.sub(r'versionCode\s+\d+','versionCode 70200',s);s=re.sub(r'versionName\s+"[^"]+"','versionName "7.2.0"',s);p.write_text(s)
 source=ROOT/'Logo-Brandkit/icons/android/res';target=app/'src/main/res'
 for image in source.rglob('*'):
     if not image.is_file(): continue
@@ -21,4 +21,4 @@ for image in source.rglob('*'):
         tree.write(out,encoding='utf-8',xml_declaration=True)
     else:shutil.copy2(image,out)
     if image.name in ['ic_launcher.png','ic_launcher.xml']:shutil.copy2(out,out.with_name(image.name.replace('ic_launcher','ic_launcher_round')))
-print('Applied Lensmake launcher icons and Android version 7.1.0 (70100).')
+print('Applied Lensmake launcher icons and Android version 7.2.0 (70200).')

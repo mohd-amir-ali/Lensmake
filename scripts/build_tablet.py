@@ -20,7 +20,7 @@ TOOLS = ROOT / '.build-tools'
 DOWNLOADS = TOOLS / 'downloads'
 SDK = TOOLS / 'android-sdk'
 ENV = dict(os.environ)
-VERSION = '7.1.0'
+VERSION = '7.2.0'
 
 def run(args, cwd=ROOT):
     subprocess.run([str(a) for a in args], cwd=cwd, env=ENV, check=True)

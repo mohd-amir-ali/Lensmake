@@ -98,7 +98,7 @@ public final class MainActivity extends Activity {
             while((line=reader.readLine())!=null)html.append(line).append('\n');
             reader.close();
             web.loadDataWithBaseURL(ORIGIN+"/",html.toString(),"text/html","UTF-8",null);
-        } catch(java.io.IOException error) { web.loadUrl(ORIGIN+"/index.html?build=70100"); }
+        } catch(java.io.IOException error) { web.loadUrl(ORIGIN+"/index.html?build=70200"); }
     }
 
     private boolean external(Uri uri) {

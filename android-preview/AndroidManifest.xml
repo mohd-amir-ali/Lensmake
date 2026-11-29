@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.lensmake.eyewearstudio.preview" android:versionCode="70100" android:versionName="7.1.0">
+    package="com.lensmake.eyewearstudio.preview" android:versionCode="70200" android:versionName="7.2.0">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
     <uses-permission android:name="android.permission.INTERNET" />
     <application android:label="Lensmake" android:icon="@mipmap/ic_launcher"

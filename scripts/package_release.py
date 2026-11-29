@@ -42,8 +42,8 @@ def main():
     files = [(p, Path('source') / p.relative_to(ROOT)) for p in source]
     files += [(p,Path('web') / p.relative_to(ROOT / 'dist')) for p in (ROOT / 'dist').rglob('*') if p.is_file()]
     for p in (ROOT/'docs').glob('V7-*.md'):files.append((p,Path('source/docs')/p.name))
-    results = [archive('Lensmake-V7.1.0-source-and-web.zip', files, 'Lensmake-V7.1.0')]
-    apk=OUT/'Lensmake-V7.1.0-preview.apk'
+    results = [archive('Lensmake-V7.2.0-source-and-web.zip', files, 'Lensmake-V7.2.0')]
+    apk=OUT/'Lensmake-V7.2.0-preview.apk'
     if apk.exists():results.append({'file':apk.name,'bytes':apk.stat().st_size,'sha256':hashlib.sha256(apk.read_bytes()).hexdigest()})
     (OUT / 'checksums.json').write_text(json.dumps(results, indent=2) + '\n')
     for item in results:

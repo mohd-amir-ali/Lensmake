@@ -1,0 +1,8 @@
+{
+  "version": "7.2.0",
+  "androidVersionCode": 70200,
+  "previewApplicationId": "com.lensmake.eyewearstudio.preview",
+  "productionApplicationId": "com.lensmake.eyewearstudio",
+  "serviceMode": "device-local",
+  "baselineDeviceAcceptance": "7.1.0 tablet layout and performance accepted by the project owner"
+}
