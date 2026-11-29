@@ -22,3 +22,30 @@ for image in source.rglob('*'):
     else:shutil.copy2(image,out)
     if image.name in ['ic_launcher.png','ic_launcher.xml']:shutil.copy2(out,out.with_name(image.name.replace('ic_launcher','ic_launcher_round')))
 print('Applied Lensmake launcher icons and Android version 7.2.0 (70200).')
+variables=ROOT/'android/variables.gradle'
+s=variables.read_text()
+for key,value in [('minSdkVersion',26),('compileSdkVersion',36),('targetSdkVersion',36)]:
+    s=re.sub(r'('+key+r'\s*=\s*)\d+',lambda m:m.group(1)+str(value),s)
+variables.write_text(s)
+with p.open('a') as gradle:
+    gradle.write('''
+android {
+    signingConfigs {
+        release {
+            if (System.getenv('ANDROID_KEYSTORE_PATH')) {
+                storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (System.getenv('ANDROID_KEYSTORE_PATH')) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+''')

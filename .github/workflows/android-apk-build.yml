@@ -1,62 +1,120 @@
-name: Build Lensmake V7 Android
+name: Build Lensmake Android
 on:
-  workflow_dispatch:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish Android downloads as a new GitHub Release
+        type: boolean
+        default: false
 permissions:
   contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
   build:
-    runs-on: ubuntu-latest
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+      signed: ${{ steps.signing.outputs.enabled }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-      - name: Install dependencies
-        run: npm ci
-      - name: Validate source and workflows
-        run: |
-          python3 scripts/audit.py
-          python3 scripts/verify.py
-      - name: Bundle authentic contact lens images
-        run: python3 scripts/download_assets.py
-      - name: Build curated runtime assets
-        run: npm run build
-      - name: Browser regression checks
-        run: |
-          npx playwright install --with-deps chromium
-          npm run test:browser
-      - name: Create Android project
-        run: |
-          npx cap add android
-          npx cap sync android
-          python3 scripts/configure_android.py
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap add android && npx cap sync android
+      - run: python3 scripts/configure_android.py
       - name: Configure Android SDK
         run: |
-          SDK_ROOT="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
-          echo "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "$GITHUB_ENV"
-          SDKMANAGER=$(find "${SDK_ROOT}/cmdline-tools" -name sdkmanager -type f | sort -V | tail -n 1)
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          SDKMANAGER=$(find "$SDK_DIR/cmdline-tools" -name sdkmanager -type f | sort -V | tail -n 1)
           test -x "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
-      - name: Build installable demo APK and unsigned release bundle
-        working-directory: android
-        run: ./gradlew assembleDebug bundleRelease
+          "$SDKMANAGER" 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Read release version
+        id: version
+        run: |
+          python3 - <<'PY'
+          import json,os,re
+          version=json.load(open('package.json'))['version']
+          assert re.fullmatch(r'\d+\.\d+\.\d+',version)
+          if os.environ['GITHUB_REF'].startswith('refs/tags/'):
+              assert os.environ['GITHUB_REF_NAME']=='v'+version, 'Tag must match package version.'
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:output.write('value='+version+'\n')
+          PY
+      - name: Prepare optional release signing
+        id: signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: python3 scripts/prepare_signing.py
+      - name: Build Android artifacts
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          SIGNED: ${{ steps.signing.outputs.enabled }}
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          chmod +x android/gradlew
+          mkdir -p releases
+          if [ "$SIGNED" = true ]; then
+            (cd android && ./gradlew --no-daemon assembleRelease bundleRelease)
+            cp android/app/build/outputs/apk/release/app-release.apk "releases/Lensmake-$VERSION.apk"
+            cp android/app/build/outputs/bundle/release/app-release.aab "releases/Lensmake-$VERSION.aab"
+          else
+            (cd android && ./gradlew --no-daemon assembleDebug)
+            cp android/app/build/outputs/apk/debug/app-debug.apk "releases/Lensmake-$VERSION-debug.apk"
+          fi
+          python3 scripts/release_checksums.py
+      - name: Remove temporary signing material
+        if: always()
+        run: rm -f "$RUNNER_TEMP/lensmake-release.jks"
       - uses: actions/upload-artifact@v4
         with:
-          name: Lensmake-V7-Android
-          path: |
-            android/app/build/outputs/apk/debug/app-debug.apk
-            android/app/build/outputs/bundle/release/app-release.aab
+          name: Lensmake-Android-${{ steps.version.outputs.value }}
+          path: releases/
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        if: failure()
+          retention-days: 30
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
         with:
-          name: browser-test-failures
-          path: test-results/
+          name: Lensmake-Android-${{ needs.build.outputs.version }}
+          path: release-files
+      - name: Publish versioned downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+          SIGNED: ${{ needs.build.outputs.signed }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          if [ "$SIGNED" = true ]; then
+            printf '%s\n' 'Signed Lensmake APK and AAB. The app uses device-local profiles, orders and care requests; Shopify and payments are not connected.' > notes.md
+          else
+            printf '%s\n' 'Debug evaluation APK with a temporary CI signer. It is separate from the locally signed tablet preview. A later CI build may require uninstalling this debug app. No live checkout or online accounts.' > notes.md
+          fi
+          gh release create "v$VERSION" release-files/* --target "$TARGET_SHA" --title "Lensmake $VERSION" --notes-file notes.md
