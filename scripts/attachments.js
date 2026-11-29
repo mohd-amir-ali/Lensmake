@@ -1,4 +1,4 @@
-/* Device-only attachment repository. Blob data never enters localStorage. */
+
 (function (root) {
   "use strict";
   function open() {

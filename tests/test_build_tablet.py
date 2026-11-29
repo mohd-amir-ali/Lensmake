@@ -1,4 +1,4 @@
-"""Offline checks for the toolchain metadata and integrity guards."""
+
 import hashlib
 import importlib.util
 from pathlib import Path

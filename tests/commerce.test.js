@@ -1,4 +1,4 @@
-/* Regression coverage for V4 order, prescription and cancellation defects. */
+
 (function(){
   var C=LensmakeCommerce;
   function assert(ok,label){if(!ok)throw new Error(label);}

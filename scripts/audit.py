@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""
-Lensmake Source Sanitization Audit
-Verifies zero em-dashes/en-dashes, zero emojis, zero debug console.log calls, and zero leaked secrets.
-"""
 
 import os
 import re
@@ -22,7 +18,6 @@ EMOJI_RE = re.compile(
 )
 SECRET_RE = re.compile(r"(AIza[0-9A-Za-z\-_]{35}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,})")
 
-
 def audit_file(path):
     findings = []
     rel = os.path.relpath(path, ROOT)
@@ -41,7 +36,6 @@ def audit_file(path):
             findings.append(f"{rel}:{idx}: Potential secret token detected")
     return findings
 
-
 def main():
     all_findings = []
     scanned = 0
@@ -57,7 +51,6 @@ def main():
     for item in all_findings:
         print(" -", item)
     sys.exit(1 if all_findings else 0)
-
 
 if __name__ == "__main__":
     main()

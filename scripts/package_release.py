@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create source and static-web archives without reference/master folders."""
+
 from pathlib import Path
 import hashlib
 import json
@@ -32,12 +32,12 @@ def main():
     for directory in ['scripts','styles','data','tests','.github','android-preview']:
         source.update(p for p in (ROOT / directory).rglob('*')
                       if p.is_file() and '__pycache__' not in p.parts and not p.name.startswith('.'))
-    # Use exactly the runtime imagery selected by build.py.
+
     for p in (ROOT / 'dist').rglob('*'):
         rel = p.relative_to(ROOT / 'dist')
         if p.is_file() and rel.parts[0] in ['Logo-Brandkit','assets']:
             source.add(ROOT / rel)
-    # Android setup also needs adaptive icon XML resources.
+
     source.update((ROOT / 'Logo-Brandkit/icons/android/res').rglob('*.xml'))
     files = [(p, Path('source') / p.relative_to(ROOT)) for p in source]
     files += [(p,Path('web') / p.relative_to(ROOT / 'dist')) for p in (ROOT / 'dist').rglob('*') if p.is_file()]

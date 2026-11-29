@@ -1,4 +1,4 @@
-/* Minimal DOM contract for controller regression tests. Not a layout/browser test. */
+
 var window=globalThis;
 var elements=[],byId={},documentListeners={};
 var localStorage={getItem:function(k){return this[k]==null?null:String(this[k]);},setItem:function(k,v){this[k]=String(v);},removeItem:function(k){delete this[k];}};

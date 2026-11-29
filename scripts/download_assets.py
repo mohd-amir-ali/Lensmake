@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vendor public Lensmake pack photographs for offline distribution."""
+
 import hashlib
 import json
 from pathlib import Path

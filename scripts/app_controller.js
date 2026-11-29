@@ -1,6 +1,4 @@
-// LENSMAKE - Official Brandkit & 25-Model Real Product Controller (V5.0)
-// Real 3-Angle WebP/JPEG Studio Views, Theme-Aware Brandkit SVGs, Responsive Picture Banners & Partner Wordmarks.
-// Strictly Zero Em-Dashes, Zero Emojis, Zero Debug Console Logs.
+
 
 (function () {
   "use strict";
@@ -185,7 +183,6 @@
     toastTimeout = setTimeout(function () { el.classList.remove("visible"); }, 2800);
   }
 
-  // Fallback Vector SVG Renderer (for Contact Lenses & Try-On Overlay)
   function renderFrameSvg(product, colorIdx, customTint, widthPx) {
     var colors = (product && product.colors) ? product.colors : [{ hex: "#033540", accent: "#F4B63E" }];
     var color = colors[colorIdx || 0] || colors[0];
@@ -245,7 +242,6 @@
     return '<svg width="' + w + '" height="' + Math.round(w * 0.5) + '" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + temples + leftLens + rightLens + bridge + '</svg>';
   }
 
-  // Real Product Photo Renderer (WebP + JPEG Fallback, Zero Dark-Mode Inversion)
   function renderProductVisual(product, colorIdx, mode, viewIdx) {
     var v = product && product.colors[colorIdx || 0];
     if (!v || !v.images || !v.images.length) return '<div class="image-unavailable">Photo unavailable</div>';
@@ -309,7 +305,7 @@
       if(state.heroAnimation)state.heroAnimation.pause();
       return;
     }
-    // Visibility observations and home renders must not restart the countdown.
+
     if(state.heroTimer!==null)return;
     state.heroDeadline=heroNow()+state.heroRemaining;
     var fill=document.getElementById('hero-fill-'+state.heroIndex);
@@ -418,7 +414,6 @@
     lbl.textContent = "Compare (" + state.compareIds.length + "/2)";
   }
 
-  // Responsive Multi-Breakpoint Hero Carousel
   function renderHeroCarousel() {
     var track = document.getElementById("hero-track");
     var dots = document.getElementById("hero-dots");
@@ -467,7 +462,6 @@
     scheduleHeroRotation();
   }
 
-  // Real-Photo Product Card Builder
   function buildProductCardHtml(p) {
     var colorIdx = state.activeColors[p.id] || 0;
     var isWished = state.wishlist.indexOf(p.id) !== -1;
@@ -509,7 +503,6 @@
     );
   }
 
-  // Full 3-Angle Product Detail Sheet Modal (1080x1080 Studio Detail Views)
   function openProductDetailModal(productId, viewIdx) {
     var p = getProductById(productId);
     if (!p) return;
@@ -568,7 +561,6 @@
     box.classList.add("open");
   }
 
-  // Render Home View
   function renderHomeView() {
     renderGreeting();
     applyMotionPreference();
@@ -633,7 +625,6 @@
     }
   }
 
-  // Shop Filter & Sort Modal
   function openShopFilterModal() {
     var genders = ["All", "Men", "Women", "Unisex", "Kids"];
     var prices = [
@@ -670,7 +661,6 @@
     );
   }
 
-  // Render Shop View
   function renderShopView() {
     var catRail = document.getElementById("shop-category-rail");
     if (catRail) {
@@ -738,7 +728,6 @@
     grid.innerHTML = pHtml;
   }
 
-  // Fit Advisor & Virtual Try-On View
   function renderFaceSilhouetteSvg(shapeId, product, colorIdx) {
     var facePath = "M84 36 C84 18, 156 18, 156 36 C164 66, 160 116, 146 142 C136 158, 104 158, 94 142 C80 116, 76 66, 84 36 Z";
     if (shapeId === "Round") facePath = "M76 42 C76 18, 164 18, 164 42 C172 78, 166 124, 148 144 C134 158, 106 158, 92 144 C74 124, 68 78, 76 42 Z";
@@ -840,7 +829,6 @@
     }
   }
 
-  // Render Lab & Care View (with 1-Hour Modify/Cancel for newly placed orders)
   function renderCareView() {
     var orderSel=document.getElementById('lab-order-select');
     if(orderSel)orderSel.innerHTML=state.orders.concat([sampleOrder]).map(function(o){return '<option value="'+escapeHtml(o.orderId)+'">'+escapeHtml(o.orderId+' | '+(o.sample?'Sample order':o.customer))+'</option>';}).join('');
@@ -893,7 +881,6 @@
     }
   }
 
-  // Render Profile View
   function renderProfileView() {
     applyMotionPreference();
     var nameEl = document.getElementById("profile-display-name");
@@ -971,7 +958,6 @@
     }
   }
 
-  // Modal Engine
   function openModal(title, bodyHtml) {
     if (state.previewUrl) {URL.revokeObjectURL(state.previewUrl);state.previewUrl=null;}
     var backdrop = document.getElementById('app-modal-backdrop');
@@ -1027,7 +1013,6 @@
     openModal("Side-by-Side Frame Comparison", body);
   }
 
-  // 4-Step Prescription & Lens Customizer Modal
   function openLensCustomizer(productId) {
     var prod = getProductById(productId);
     if (!prod) return;
@@ -1044,7 +1029,6 @@
     };
     renderCustomizerModal();
   }
-
 
   function renderCustomizerModal() {
     var c = state.customizer;
@@ -1203,7 +1187,6 @@
     showToast("Added " + prod.name + " to your bag.");
   }
 
-  // Cart Modal
   function openCartModal() {
     if (!state.cart.length) { openModal('Your bag', '<div class="empty-state"><h3>Your next pair is waiting</h3><p>Choose a frame or contact lens to get started.</p><button class="btn-primary" id="cart-go-shop-btn">Explore the collection</button></div>'); return; }
     var rows = state.cart.map(function (item, i) {
@@ -1672,7 +1655,6 @@
     var backdrop = document.getElementById("app-modal-backdrop");
     if (backdrop) backdrop.addEventListener("click", function (e) { if (e.target === backdrop) closeModal(); });
 
-    // Swiping chooses a campaign and starts a fresh countdown. Vertical scroll stays native.
     var carousel=document.getElementById('hero-carousel'),swipeStart=null,swipeDragged=false;
     if(carousel){
       carousel.addEventListener('touchstart',function(e){
@@ -1835,7 +1817,6 @@
         return;
       }
 
-      // Customizer Actions
       if (t.hasAttribute("data-cust-step")) { syncCustomizerRxInputs(); var next=parseInt(t.getAttribute("data-cust-step"),10); if(next>2&&state.customizer.usageId!=="non_rx"){var errors=Commerce.validateRx(state.customizer.rx,false);if(errors.length){showToast(errors[0]);state.customizer.step=2;renderCustomizerModal();return;}} state.customizer.step=next;renderCustomizerModal();return; }
       if (t.hasAttribute("data-cust-color")) { syncContactInputs(); state.customizer.colorIdx = parseInt(t.getAttribute("data-cust-color"), 10); renderCustomizerModal(); return; }
       if (t.hasAttribute("data-cust-usage")) { state.customizer.usageId = t.getAttribute("data-cust-usage"); renderCustomizerModal(); return; }
@@ -1846,7 +1827,6 @@
       if (t.id === "cust-next-btn") { syncCustomizerRxInputs(); if(state.customizer.step===2&&state.customizer.usageId!=="non_rx"){var errors=Commerce.validateRx(state.customizer.rx,false);if(errors.length)return showToast(errors[0]);} state.customizer.step=Math.min(4,state.customizer.step+1);renderCustomizerModal();return; }
       if (t.id === "cust-add-cart-btn") { addCustomizedItemToCart(); return; }
 
-      // Cart Actions
       if (t.id === "cart-go-shop-btn") { closeModal(); switchView("shop"); return; }
       if (t.hasAttribute("data-cart-inc")) { var i1 = parseInt(t.getAttribute("data-cart-inc"), 10); if (state.cart[i1]) state.cart[i1].qty = Math.min(99,state.cart[i1].qty+1); persistState(); updateHeaderBadges(); openCartModal(); return; }
       if (t.hasAttribute("data-cart-dec")) { var i2 = parseInt(t.getAttribute("data-cart-dec"), 10); if (state.cart[i2] && state.cart[i2].qty > 1) state.cart[i2].qty -= 1; persistState(); updateHeaderBadges(); openCartModal(); return; }
@@ -1860,7 +1840,6 @@
       }
       if (t.id === "cart-place-order-btn") { openCheckout(1); return; }
 
-      // Care, Programs & Guides
       if (t.hasAttribute("data-print-order")) { printOrderReceipt(t.getAttribute("data-print-order")); return; }
       if (t.hasAttribute("data-cancel-order")) { cancelOrder(t.getAttribute("data-cancel-order")); return; }
       if (t.hasAttribute("data-efa-open")) { openEyesForAllModal(t.getAttribute("data-efa-open")); return; }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply V7 version metadata and supplied launcher artwork after cap add/sync."""
+
 from pathlib import Path
 import re
 import shutil

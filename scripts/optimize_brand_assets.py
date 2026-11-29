@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bound PNG logo delivery resolution, retaining aspect ratio and original intake files."""
+
 from pathlib import Path
 import hashlib
 import json

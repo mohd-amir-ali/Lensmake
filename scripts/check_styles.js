@@ -1,4 +1,4 @@
-/* Parse every stylesheet and check essential component rules stay outside keyframes. */
+
 const fs = require('node:fs');
 const path = require('node:path');
 const css = require('css-tree');

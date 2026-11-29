@@ -1,4 +1,4 @@
-/* Lensmake V5: deterministic commerce rules, independent of the interface. */
+
 (function (root) {
   "use strict";
   var money = function (n) { return Math.round((Number(n) + Number.EPSILON) * 100) / 100; };

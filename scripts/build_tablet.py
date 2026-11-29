@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a verified debug APK on macOS, with a project-local toolchain."""
+
 import argparse
 import hashlib
 import json
@@ -30,7 +30,7 @@ def download(url, target):
         raise ValueError('Build tool downloads require HTTPS.')
     target.parent.mkdir(parents=True, exist_ok=True)
     temp = target.with_suffix(target.suffix + '.partial')
-    # Use macOS curl's certificate store rather than changing Python TLS settings.
+
     run(['/usr/bin/curl','--fail','--location','--retry','2','--connect-timeout','30',
          '--proto','=https','--proto-redir','=https',url,'--output',temp])
     temp.replace(target)
@@ -48,7 +48,7 @@ def verify(path, expected, algorithm='sha256'):
 
 def untar(archive, target):
     target.mkdir(parents=True, exist_ok=True)
-    # Python 3.12+ supports restrictive extraction. The launcher requires it.
+
     with tarfile.open(archive) as bundle:
         bundle.extractall(target, filter='data')
 
@@ -151,7 +151,7 @@ def main():
         run(['npx','--no-install','cap','add','android'])
     run(['npx','--no-install','cap','sync','android'])
     run([sys.executable,'scripts/configure_android.py'])
-    # Use environment SDK resolution; no global SDK paths are changed.
+
     run(['/bin/sh','./gradlew','assembleDebug'],cwd=ROOT/'android')
     apk=ROOT/'android/app/build/outputs/apk/debug/app-debug.apk'
     run([SDK/'build-tools/35.0.0/apksigner','verify','--verbose',apk])

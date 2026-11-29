@@ -28,7 +28,6 @@ public final class MainActivity extends Activity {
           @Override public android.view.WindowInsets onApplyWindowInsets(View v,android.view.WindowInsets insets) {
             v.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),
                 insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());
-            // The native container owns system insets; do not apply them again inside WebView.
             return insets.consumeSystemWindowInsets();
           }
         });
@@ -79,7 +78,6 @@ public final class MainActivity extends Activity {
             }
             @Override public boolean onConsoleMessage(ConsoleMessage message){return true;}
         });
-        // Only the bundled origin receives this native bridge; remote navigation opens externally.
         web.addJavascriptInterface(new Object(){
             @JavascriptInterface public void setTheme(final String theme){runOnUiThread(new Runnable(){public void run(){
                 int color="dark".equals(theme)?Color.BLACK:Color.rgb(3,53,64);
@@ -91,7 +89,6 @@ public final class MainActivity extends Activity {
                 manager.print("Lensmake receipt",web.createPrintDocumentAdapter("Lensmake receipt"),null);
             }});}
         },"LensmakePreview");
-        // Refresh public caches on launch without clearing customer data or attachments.
         try {
             java.io.BufferedReader reader=new java.io.BufferedReader(new java.io.InputStreamReader(getAssets().open("bootstrap.html"),"UTF-8"));
             StringBuilder html=new StringBuilder();String line;

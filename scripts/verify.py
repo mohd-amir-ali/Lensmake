@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Source, catalog, image-header and functional regression checks."""
+
 import json
 import re
 import shutil
@@ -50,7 +50,7 @@ def main():
             if not path.startswith(('http','data:')):assert (ROOT/path).exists(),'Missing HTML reference: '+path
     sources=list((ROOT/'scripts').glob('*.js'))+list((ROOT/'data').glob('*.js'))+list((ROOT/'tests').rglob('*.js'))+[ROOT/'sw.js',ROOT/'playwright.config.js']
     for css in (ROOT/'styles').glob('*.css'):
-        # Strip comments and quoted strings before checking block balance.
+
         tokens=re.sub(r"/\*.*?\*/|'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"",'',css.read_text(),flags=re.S)
         depth=0
         for char in tokens:

@@ -1,6 +1,5 @@
 const {test,expect}=require('@playwright/test');
 
-// Composite translucent surfaces before calculating icon contrast.
 async function iconMetrics(locator) {
  return locator.evaluateAll(nodes=>nodes.map(el=>{
   const rgb=s=>s.match(/[\d.]+/g).map(Number);

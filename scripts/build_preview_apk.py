@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile a local Android preview with SDK tools, without npm or Gradle downloads."""
+
 from pathlib import Path
 import hashlib
 import json

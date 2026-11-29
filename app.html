@@ -16,7 +16,6 @@
 </head>
 <body>
 
-  <!-- Official Brand Splash Overlay -->
   <div id="splash-overlay" class="fullscreen-overlay visible" role="status" aria-label="Loading Lensmake">
     <div class="splash-box">
       <img class="splash-lockup" src="Logo-Brandkit/logos/dark/lensmake-horizontal.svg" alt="Lensmake" />
@@ -25,7 +24,6 @@
     </div>
   </div>
 
-  <!-- Prefilled Demo Sign-In Overlay -->
   <div id="auth-overlay" class="fullscreen-overlay" role="dialog" aria-modal="true" aria-label="Lensmake Demo Sign In">
     <div class="auth-card">
       <div style="margin-bottom:14px;">
@@ -52,7 +50,6 @@
     </div>
   </div>
 
-  <!-- Main App Shell -->
   <div class="app-shell">
     <div class="promo-ribbon">
       <span><strong class="promo-gold">FREE 1.56 Rx Lenses</strong> Included</span>
@@ -91,7 +88,6 @@
     <div class="demo-status" id="connection-status" role="status" hidden></div>
     <main id="screen-viewport" class="screen-viewport">
 
-      <!-- VIEW 1: HOME -->
       <section id="view-home" class="app-view active">
         <div class="home-welcome"><h2 id="home-greeting">Find your next favourite frame.</h2><p>Ready to make your look your own?</p></div>
         <div class="home-search-wrap">
@@ -110,10 +106,8 @@
           </div>
         </div>
 
-        <!-- Visual Category Rail with Real Product Thumbnails -->
         <div id="home-visual-cats" class="visual-cat-rail"></div>
 
-        <!-- Lensmake Gold Membership Pass Strip -->
         <div id="home-membership-strip" class="gold-pass-strip"></div>
 
         <div>
@@ -128,7 +122,7 @@
         </div>
 
         <section aria-label="Contact lens collections"><div class="section-row"><div><p class="eyebrow">Everyday essentials</p><h2 class="section-title">A fresh perspective</h2><p class="section-sub">Contact lenses from ACUVUE, CooperVision, Alcon and Lacquer.</p></div><button class="btn-secondary" data-hero-cat="Contact Lenses">Shop contacts</button></div><div id="home-contacts-grid" class="product-grid" style="margin-top:16px;"></div></section>
-        <!-- Official Optical & Contact Lens Partner Wordmarks -->
+        
         <div class="surface-card" style="padding:14px;">
           <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;text-align:center;">Explore optical brands</div>
           <div id="home-partners-strip" class="brand-marquee"></div>
@@ -171,7 +165,6 @@
         </div>
       </section>
 
-      <!-- VIEW 2: SHOP CATALOG -->
       <section id="view-shop" class="app-view">
         <div class="section-banner"><picture><source media="(max-width: 639px)" srcset="assets/v6/sections/section-shop-mobile.jpg"><img src="assets/v6/sections/section-shop-wide.jpg" alt="" width="2172" height="724" loading="lazy"></picture><div><h2>Your next signature look.</h2><p>Explore frames, shades and everyday essentials.</p></div></div>
         <div class="section-row">
@@ -190,7 +183,6 @@
         <div id="shop-product-grid" class="product-grid"></div>
       </section>
 
-      <!-- VIEW 3: FIT ADVISOR & VIRTUAL TRY-ON STUDIO -->
       <section id="view-fit" class="app-view">
         <div class="section-banner"><picture><source media="(max-width: 639px)" srcset="assets/v6/sections/section-fit-mobile.jpg"><img src="assets/v6/sections/section-fit-wide.jpg" alt="" width="2172" height="724" loading="lazy"></picture><div><h2>Find your kind of frame.</h2><p>Play with shape. Discover your style.</p></div></div>
         <div>
@@ -209,7 +201,6 @@
         </div>
       </section>
 
-      <!-- VIEW 4: CARE, LAB TRACKER, WARRANTY & CORPORATE -->
       <section id="view-care" class="app-view">
         <div class="section-banner"><picture><source media="(max-width: 639px)" srcset="assets/v6/sections/section-care-mobile.jpg"><img src="assets/v6/sections/section-care-wide.jpg" alt="" width="2172" height="724" loading="lazy"></picture><div><h2>Care beyond the frame.</h2><p>Your eyewear journey, thoughtfully supported.</p></div></div>
         <div>
@@ -247,7 +238,6 @@
         </div>
       </section>
 
-      <!-- VIEW 5: PROFILE, MEMBERSHIP, SAVED RX & WISHLIST -->
       <section id="view-profile" class="app-view">
         <div class="surface-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
           <div style="display:flex;align-items:center;gap:12px;">
@@ -316,14 +306,12 @@
 
     </main>
 
-    <!-- Floating Compare 2 Frames Dock -->
     <div id="compare-dock" class="compare-dock">
       <span id="compare-dock-label">Compare (0/2)</span>
       <button type="button" class="btn-gold" id="compare-open-btn" style="padding:5px 11px;font-size:11px;border-radius:99px;">Compare Now</button>
       <button type="button" id="compare-clear-btn" style="background:none;border:none;color:#D7EFF6;font-size:11px;cursor:pointer;font-weight:700;">Clear</button>
     </div>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav" aria-label="Primary Navigation">
       <button type="button" class="bottom-nav-btn active" data-nav="home">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -348,7 +336,6 @@
     </nav>
   </div>
 
-  <!-- Universal Modal Sheet -->
   <div id="app-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="app-modal-title">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -361,13 +348,11 @@
     </div>
   </div>
 
-  <!-- Toast Banner -->
   <div id="toast-banner" class="toast-banner" role="status" aria-live="polite">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F4B63E" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
     <span id="toast-message"></span>
   </div>
 
-  <!-- Printable A4 Optical Rx & Receipt Mount -->
   <div id="standalone-print-mount"></div>
 
   <aside id="membership-celebration" class="membership-celebration" hidden aria-label="Membership update"><div id="membership-message" role="status" aria-live="polite"></div><button type="button" id="dismiss-celebration" aria-label="Dismiss membership update">Close</button></aside><div id="membership-confetti" aria-hidden="true"></div>
