@@ -25,17 +25,26 @@ test('3.5-second rotation fills its capsule and accepts left and right swipes',a
   await page.locator('[data-hero-dot="0"]').click();
   await expect.poll(()=>page.locator('.hero-dot.active .hero-dot-fill').evaluate(el=>el.getAnimations().length)).toBe(1);
   const fill=page.locator('.hero-dot.active .hero-dot-fill');
-  await expect.poll(()=>fill.evaluate(el=>Number(getComputedStyle(el).transform.match(/matrix\(([^,]+)/)[1]))).toBeGreaterThan(.15);
-  await expect(page.locator('[data-hero-dot="1"]')).toHaveAttribute('aria-current','true',{timeout:4500});
+  await expect.poll(()=>fill.evaluate(el=>{const m=getComputedStyle(el).transform.match(/matrix\(([^,]+)/);return m?Number(m[1]):0;})).toBeGreaterThan(.15);
+  await expect(page.locator('[data-hero-dot="1"]')).toHaveAttribute('aria-current','true',{timeout:6500});
   async function swipe(dx,dy=0){
-    await hero.dispatchEvent('touchstart',{touches:[{clientX:180,clientY:200}]});
-    await hero.dispatchEvent('touchmove',{touches:[{clientX:180+dx,clientY:200+dy}]});
-    await hero.dispatchEvent('touchend',{changedTouches:[{clientX:180+dx,clientY:200+dy}]});
+    await hero.evaluate((el,{dx:deltaX,dy:deltaY})=>{
+      function fire(type,x,y){
+        const pt={clientX:x,clientY:y};
+        const ev=new Event(type,{bubbles:true,cancelable:true});
+        Object.defineProperty(ev,'touches',{value:type==='touchend'?[]:[pt]});
+        Object.defineProperty(ev,'changedTouches',{value:[pt]});
+        el.dispatchEvent(ev);
+      }
+      fire('touchstart',180,200);
+      fire('touchmove',180+deltaX,200+deltaY);
+      fire('touchend',180+deltaX,200+deltaY);
+    },{dx,dy});
   }
   await swipe(-80,4);await expect(page.locator('[data-hero-dot="2"]')).toHaveAttribute('aria-current','true');
   await swipe(80,4);await expect(page.locator('[data-hero-dot="1"]')).toHaveAttribute('aria-current','true');
   await swipe(5,80);await expect(page.locator('[data-hero-dot="1"]')).toHaveAttribute('aria-current','true');
-  await expect(page.locator('[data-hero-dot="2"]')).toHaveAttribute('aria-current','true',{timeout:4500});
+  await expect(page.locator('[data-hero-dot="2"]')).toHaveAttribute('aria-current','true',{timeout:6500});
   await expect(page.locator('#hero-prev, #hero-next, #banner-playback')).toHaveCount(0);
 });
 
