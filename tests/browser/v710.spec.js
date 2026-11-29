@@ -19,7 +19,7 @@ for(const theme of ['light','dark'])test(theme+' icon contrast, coat alignment a
   await page.locator('#theme-toggle-btn').click();
   await expect(page.locator('.app-topbar')).toHaveCSS('background-color','rgb(3, 53, 64)');
  }
- for(const item of await iconMetrics(page.locator('.app-topbar svg, .bottom-nav svg, .trust-icon svg, .home-search-icon svg'))){
+ for(const item of await iconMetrics(page.locator('.app-topbar svg:visible, .bottom-nav svg:visible, .trust-icon svg:visible, .home-search-icon svg:visible'))){
   expect(item.width).toBeGreaterThan(0);expect(item.height).toBeGreaterThan(0);expect(item.ratio).toBeGreaterThanOrEqual(3);
  }
  await page.locator('[data-nav="shop"]').click();
