@@ -1,0 +1,30 @@
+{
+  "version": "7.2.0",
+  "date": "2026-11-29",
+  "baseline_tablet_acceptance": "V7.1.0: layout and performance passed, reported by owner",
+  "checks_passed": [
+    "source-audit",
+    "syntax-and-css-grammar",
+    "catalog-assets",
+    "commerce-and-controller",
+    "presentation-layout-contract",
+    "offline-routing",
+    "release-bundle-contract",
+    "apk-compilation-and-signature",
+    "preview-signature-continuity",
+    "capacitor-project-and-sync",
+    "idempotent-native-configuration",
+    "npm-audit-zero-known-vulnerabilities",
+    "workflow-yaml-parsing"
+  ],
+  "not_run": [
+    "fresh-rendered-browser-suite",
+    "remote-GitHub-Actions",
+    "signed-Capacitor-release-APK-and-AAB"
+  ],
+  "apk": {
+    "file": "Lensmake-V7.2.0-preview.apk",
+    "bytes": 17358242,
+    "sha256": "1fca88ae7e598ec4f6e441b842b10db266b1b700e78b49035a3ad0c4f1d07628"
+  }
+}

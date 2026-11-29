@@ -12,7 +12,8 @@ The project owner reported that V7.1.0 tablet layout and performance checks pass
 - Website view sizing, rotation, invalid view parameters, small viewport fitting and retention of the loaded iframe.
 - Offline native/web entry separation and exclusion of non-public requests.
 - Version consistency, complete precache assets and exclusion of build/signing files from public bundles.
-- SDK-only APK compilation, alignment, integrity and signature verification.
+- SDK-only APK compilation, alignment, integrity and signature verification; the signer matches V7.1.0.
+- Capacitor native-project generation, sync and repeatable Android configuration. Full signed Gradle compilation remains a CI task.
 
 Run:
 
