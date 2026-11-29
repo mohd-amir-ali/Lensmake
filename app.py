@@ -1,62 +1,43 @@
 #!/usr/bin/env python3
-"""
-Lensmake Local Multi-Threaded Preview Server
-Serves the application on localhost and local Wi-Fi LAN for instant testing on Mac, tablets, and phones.
-"""
-
+import argparse
 import http.server
 import os
-import socket
-import socketserver
-import sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
-PORT = int(os.environ.get("PORT", "8085"))
-ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
-
-
-class ThreadingHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
-    daemon_threads = True
-    allow_reuse_address = True
-
+ROOT=Path(__file__).resolve().parent/'dist'
 
 class LensmakeHandler(http.server.SimpleHTTPRequestHandler):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=ROOT_DIR, **kwargs)
-
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,directory=str(ROOT),**kwargs)
+    def send_head(self):
+        parts=Path(unquote(urlsplit(self.path).path)).parts
+        if any(part.startswith('.') for part in parts):
+            self.send_error(404);return None
+        target=Path(self.translate_path(self.path)).resolve()
+        if not target.is_relative_to(ROOT.resolve()):
+            self.send_error(404);return None
+        return super().send_head()
+    def list_directory(self,path):
+        self.send_error(404);return None
     def end_headers(self):
-        self.send_header("Cache-Control", "no-store, must-revalidate")
+        self.send_header('X-Content-Type-Options','nosniff')
+        self.send_header('Referrer-Policy','strict-origin-when-cross-origin')
+        self.send_header('Cache-Control','no-cache')
         super().end_headers()
 
-
-def get_lan_ip():
-    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    try:
-        sock.connect(("8.8.8.8", 80))
-        return sock.getsockname()[0]
-    except OSError:
-        return "127.0.0.1"
-    finally:
-        sock.close()
-
-
 def main():
-    lan_ip = get_lan_ip()
-    server = ThreadingHTTPServer(("0.0.0.0", PORT), LensmakeHandler)
-    print("============================================================")
-    print("LENSMAKE EYEWEAR TECH STUDIO - LOCAL PREVIEW SERVER")
-    print("============================================================")
-    print(f"Desktop Presentation Shell : http://localhost:{PORT}/index.html")
-    print(f"Standalone App (Local)     : http://localhost:{PORT}/app.html")
-    print(f"Tablet / Phone (Same Wi-Fi): http://{lan_ip}:{PORT}/app.html")
-    print("Press Ctrl+C to stop the server.")
-    print("============================================================")
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("\nServer stopped.")
-        server.server_close()
-        sys.exit(0)
-
-
-if __name__ == "__main__":
-    main()
+    parser=argparse.ArgumentParser(description='Serve the built Lensmake website.')
+    parser.add_argument('--port',type=int,default=int(os.environ.get('PORT','8085')))
+    parser.add_argument('--lan',action='store_true')
+    args=parser.parse_args()
+    if not (ROOT/'index.html').exists():raise SystemExit('Run npm run build first.')
+    host='0.0.0.0' if args.lan else '127.0.0.1'
+    server=http.server.ThreadingHTTPServer((host,args.port),LensmakeHandler)
+    print('Lensmake: http://localhost:'+str(args.port))
+    print('Direct application: http://localhost:'+str(args.port)+'/app.html')
+    if args.lan:print('LAN preview enabled on port '+str(args.port)+'.')
+    try:server.serve_forever()
+    except KeyboardInterrupt:pass
+    finally:server.server_close()
+if __name__=='__main__':main()
