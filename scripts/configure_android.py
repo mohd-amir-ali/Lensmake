@@ -11,6 +11,8 @@ app=ROOT/'android/app'
 if not app.exists(): raise SystemExit('Run npx cap add android first.')
 p=app/'build.gradle';s=p.read_text();s=re.sub(r'versionCode\s+\d+','versionCode '+str(release['androidVersionCode']),s);s=re.sub(r'versionName\s+"[^"]+"','versionName "'+release['version']+'"',s);p.write_text(s)
 source=ROOT/'Logo-Brandkit/icons/android/res';target=app/'src/main/res'
+for stale in list(target.glob('drawable*/ic_launcher_foreground.*'))+list(target.glob('mipmap*/ic_launcher_foreground.*'))+list(target.glob('mipmap*/ic_launcher_background.*'))+list(target.glob('drawable*/ic_launcher_background.*')):
+    if stale.is_file(): stale.unlink()
 for image in source.rglob('*'):
     if not image.is_file(): continue
     out=target/image.relative_to(source);out.parent.mkdir(parents=True,exist_ok=True)
@@ -23,6 +25,10 @@ for image in source.rglob('*'):
         tree.write(out,encoding='utf-8',xml_declaration=True)
     else:shutil.copy2(image,out)
     if image.name in ['ic_launcher.png','ic_launcher.xml']:shutil.copy2(out,out.with_name(image.name.replace('ic_launcher','ic_launcher_round')))
+splash_src=ROOT/'Logo-Brandkit/logos/dark/lensmake-splash.png'
+if splash_src.exists():
+    for splash in target.glob('drawable*/splash.png'):
+        shutil.copy2(splash_src,splash)
 print('Applied Lensmake launcher icons and Android version 7.2.0 (70200).')
 variables=ROOT/'android/variables.gradle'
 s=variables.read_text()

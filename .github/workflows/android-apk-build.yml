@@ -80,7 +80,7 @@ jobs:
             cp android/app/build/outputs/bundle/release/app-release.aab "releases/Lensmake-$VERSION.aab"
           else
             (cd android && ./gradlew --no-daemon assembleDebug)
-            cp android/app/build/outputs/apk/debug/app-debug.apk "releases/Lensmake-$VERSION-debug.apk"
+            cp android/app/build/outputs/apk/debug/app-debug.apk "releases/Lensmake-$VERSION.apk"
           fi
           python3 scripts/release_checksums.py
       - name: Remove temporary signing material
@@ -112,8 +112,13 @@ jobs:
           TARGET_SHA: ${{ github.sha }}
         run: |
           if [ "$SIGNED" = true ]; then
-            printf '%s\n' 'Signed Lensmake APK and AAB. The app uses device-local profiles, orders and care requests; Shopify and payments are not connected.' > notes.md
+            printf '%s\n' 'Signed Lensmake Android APK and Play Store AAB. Profiles, bags, orders, prescriptions and care requests remain locally on the device.' > notes.md
           else
-            printf '%s\n' 'Debug evaluation APK with a temporary CI signer. It is separate from the locally signed tablet preview. A later CI build may require uninstalling this debug app. No live checkout or online accounts.' > notes.md
+            printf '%s\n' 'Lensmake Android APK for direct installation on Android phones and tablets. Profiles, bags, orders, prescriptions and care requests remain locally on the device.' > notes.md
           fi
-          gh release create "v$VERSION" release-files/* --target "$TARGET_SHA" --title "Lensmake $VERSION" --notes-file notes.md
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release upload "v$VERSION" release-files/* --clobber
+            gh release edit "v$VERSION" --title "Lensmake $VERSION" --notes-file notes.md
+          else
+            gh release create "v$VERSION" release-files/* --target "$TARGET_SHA" --title "Lensmake $VERSION" --notes-file notes.md
+          fi
