@@ -12,7 +12,7 @@ if not app.exists(): raise SystemExit('Run npx cap add android first.')
 p=app/'build.gradle';s=p.read_text();s=re.sub(r'versionCode\s+\d+','versionCode '+str(release['androidVersionCode']),s);s=re.sub(r'versionName\s+"[^"]+"','versionName "'+release['version']+'"',s);p.write_text(s)
 source=ROOT/'Logo-Brandkit/icons/android/res';target=app/'src/main/res'
 if not source.exists(): raise SystemExit('Missing Logo-Brandkit/icons/android/res')
-for stale in list(target.glob('drawable*/ic_launcher_foreground.*'))+list(target.glob('mipmap*/ic_launcher_foreground.*'))+list(target.glob('mipmap*/ic_launcher_background.*'))+list(target.glob('drawable*/ic_launcher_background.*')):
+for stale in list(target.glob('drawable*/ic_launcher_foreground.*'))+list(target.glob('mipmap*/ic_launcher_foreground.*'))+list(target.glob('mipmap*/ic_launcher_background.*'))+list(target.glob('drawable*/ic_launcher_background.*'))+[target/'values/ic_launcher_background.xml']:
     if stale.is_file(): stale.unlink()
 for image in source.rglob('*'):
     if not image.is_file(): continue
